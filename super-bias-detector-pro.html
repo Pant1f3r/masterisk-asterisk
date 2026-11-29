@@ -191,6 +191,26 @@ footer .f-diag{background:none;border:none;color:var(--faint);font-family:'IBM P
 .decide .c-what{font-weight:600;font-size:0.84rem;color:var(--gold)}
 .decide .c-why{font-size:0.78rem;color:var(--dim);margin-top:3px;line-height:1.45}
 .rw-head{font-family:'IBM Plex Mono',monospace;font-size:0.7rem;letter-spacing:1px;text-transform:uppercase;color:var(--dim);margin:18px 0 4px}
+.up-ex{background:transparent;border:1px solid var(--green);color:var(--green);border-radius:8px;padding:9px 12px;font-family:'IBM Plex Mono',monospace;font-size:0.64rem;letter-spacing:0.5px;cursor:pointer;text-transform:uppercase}
+.up-ex:hover{background:rgba(63,178,122,0.12)}
+.stakes{border:1px solid var(--red);background:rgba(201,52,46,0.07);border-radius:12px;padding:16px 18px;margin:0 0 16px}
+.stakes .s-label{font-family:'IBM Plex Mono',monospace;font-size:0.64rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--red);margin-bottom:8px}
+.stakes p{font-size:0.9rem;line-height:1.6;color:var(--text);margin:0 0 8px}
+.stakes .clock{font-family:'IBM Plex Mono',monospace;color:var(--gold);font-weight:700}
+.bench{border-left:3px solid var(--gold);background:var(--surface);border-radius:0 8px 8px 0;padding:11px 13px;margin:9px 0}
+.bench h4{font-family:'IBM Plex Mono',monospace;font-size:0.8rem;color:var(--gold);margin:0 0 4px;letter-spacing:0.3px}
+.bench p{font-size:0.8rem;color:var(--dim);margin:0;line-height:1.5}
+.bench .tag-ok{color:var(--green);font-weight:600}
+.bench .tag-bad{color:var(--red);font-weight:600}
+.legal-warn{border:1px solid var(--gold);background:rgba(232,168,56,0.08);border-radius:12px;padding:14px 16px;margin:0 0 16px}
+.legal-warn .lw-label{font-family:'IBM Plex Mono',monospace;font-size:0.64rem;letter-spacing:1px;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.legal-warn .lw-text{font-size:0.84rem;line-height:1.55;color:var(--text)}
+.legal-sel{width:100%;background:var(--surface2);border:1px solid var(--border-solid);color:var(--text);border-radius:8px;padding:11px;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;margin-bottom:10px}
+.lg-block{border-left:3px solid var(--cyan,#4db6c9);background:var(--surface);border-radius:0 8px 8px 0;padding:11px 13px;margin:9px 0}
+.lg-block h4{font-family:'IBM Plex Mono',monospace;font-size:0.72rem;letter-spacing:1px;text-transform:uppercase;color:var(--gold);margin:0 0 5px}
+.lg-block p,.lg-block li{font-size:0.83rem;color:var(--text);line-height:1.55}
+.lg-block ul{margin:4px 0 0;padding-left:18px}
+.lg-block a{color:var(--gold)}
 </style>
 </head>
 <body>
@@ -213,13 +233,27 @@ footer .f-diag{background:none;border:none;color:var(--faint);font-family:'IBM P
     </div>
     <div class="lp-note" id="lp-note">Choose the level that fits you. Every explanation in the app adjusts.</div>
   </div>
+  <div class="stakes"><div class="s-label">▸ Why this matters — the clock</div>
+<p>A biased algorithm doesn't just deny one application. It compounds. A job filtered out at the résumé stage is <span class="clock">lost wages</span>; lost wages are a <span class="clock">home never bought</span>; a home never bought is <span class="clock">equity and generational wealth never built</span>. One silent filter can set a person back <span class="clock">10, 20, 30, 40 years</span> — and when the same proxy runs against a whole race, a whole nation, or a minority at scale, it sets that entire group back a generation, quietly, with no one ever told why.</p>
+<p>This is the new architecture of exclusion: no sign on the door, no name on the rejection — just a pattern, repeated millions of times, that looks neutral and lands on the same people every time. Detecting it is how the clock gets stopped before the loss becomes permanent.</p></div>
   <div class="grid">
     <button class="tool-card" onclick="show('d-impact')"><div class="tc-top"><div class="tc-icon">⚖️</div><span class="tc-num">01</span></div><h3>Disparate Impact Calculator</h3><p>Applies the EEOC four-fifths (80%) rule to selection rates across groups. Flags adverse impact in hiring, admissions, or approvals.</p><div class="tc-go">Open instrument →</div></button>
     <button class="tool-card" onclick="show('d-proxy')"><div class="tc-top"><div class="tc-icon">🔍</div><span class="tc-num">02</span></div><h3>Proxy Variable Scanner</h3><p>Reads a résumé, application, or feature list and flags hidden variables that can proxy a protected characteristic.</p><div class="tc-go">Open instrument →</div></button>
     <button class="tool-card" onclick="show('d-lang')"><div class="tc-top"><div class="tc-icon">📝</div><span class="tc-num">03</span></div><h3>Biased Language Detector</h3><p>Scans a posting or notice for coded, exclusionary wording that discourages protected groups from applying.</p><div class="tc-go">Open instrument →</div></button>
     <button class="tool-card" onclick="show('d-audit')"><div class="tc-top"><div class="tc-icon">🛡️</div><span class="tc-num">04</span></div><h3>Accountability Audit</h3><p>Scores an automated system on disclosure, explanation, appeal, and bias auditing — the safeguards of a legible decision.</p><div class="tc-go">Open instrument →</div></button>
     <button class="tool-card" onclick="show('d-rewrite')"><div class="tc-top"><div class="tc-icon">✍️</div><span class="tc-num">05</span></div><h3>Fair-Chance Rewriter</h3><p>Detects the bias triggers in a résumé or application, then truthfully rewrites it to clear automated screening — so a qualified person isn't filtered out by proxy.</p><div class="tc-go">Open instrument →</div></button>
+    <button class="tool-card" onclick="show('d-legal')"><div class="tc-top"><div class="tc-icon">⚖️</div><span class="tc-num">06</span></div><h3>Legal Pathfinder</h3><p>Guided legal information for a bias you've found: the laws that apply, what you'd need to show, which agency to file with and by when, and where to get free legal help. Not legal advice.</p><div class="tc-go">Open instrument →</div></button>
   </div>
+  <details style="margin-top:14px"><summary>Real-world benchmarks — how the giants handle algorithmic bias</summary><div class="panel-body">
+<p>This suite's methods mirror what established players actually use — and where the public record is uneven, that is worth seeing too.</p>
+<div class="bench"><h4>Microsoft — Fairlearn <span class="tag-ok">· tooling</span></h4><p>Ships Fairlearn, an open-source toolkit to measure and reduce group-fairness gaps, as part of its Responsible AI program. Instrument 01's fairness metrics follow the same measures.</p></div>
+<div class="bench"><h4>IBM — AI Fairness 360 <span class="tag-ok">· tooling</span></h4><p>The open-source AIF360 library implements disparate-impact and statistical-parity metrics — the same ones computed in this suite.</p></div>
+<div class="bench"><h4>Amazon — a cautionary tale <span class="tag-bad">· + tooling</span></h4><p>AWS offers SageMaker Clarify for bias detection — but Amazon also scrapped an internal AI recruiting tool in 2018 after it learned to downgrade résumés containing the word "women's." Detection after the harm is not the same as prevention.</p></div>
+<div class="bench"><h4>Google — Fairness Indicators <span class="tag-ok">· tooling</span></h4><p>Publishes the What-If Tool and Fairness Indicators for evaluating models across demographic groups.</p></div>
+<div class="bench"><h4>Tesla / autonomous vehicles — an open problem <span class="tag-bad">· risk</span></h4><p>Research has found object-detection models of the kind used in autonomous driving can detect pedestrians with darker skin tones less reliably — a life-or-death fairness gap the industry has not fully closed.</p></div>
+<div class="bench"><h4>SpaceX — enforcement, not a program <span class="tag-bad">· risk</span></h4><p>SpaceX has no public bias-detection program; in 2023 the U.S. Department of Justice sued it for discouraging asylees and refugees from applying. Scale is no guarantee of fairness.</p></div>
+<p class="note">All public record: company documentation and reporting on Fairlearn, AIF360, SageMaker Clarify and Google's fairness tools; 2018 reporting on Amazon's recruiting tool; autonomous-vehicle pedestrian-detection research; and the DOJ's 2023 complaint against SpaceX.</p>
+</div></details>
   <details style="margin-top:14px"><summary>Reading across all four</summary><div class="panel-body">
 <p>These instruments measure different things, and their disagreements are where the truth usually is.</p>
 <p><strong>01 Disparate Impact</strong> asks: are the outcomes unequal? <strong>02 Proxy Scanner</strong> asks: could the inputs produce that inequality invisibly? <strong>03 Language</strong> asks: who was discouraged before applying? <strong>04 Audit</strong> asks: can anyone see or contest the decision?</p>
@@ -252,6 +286,7 @@ footer .f-diag{background:none;border:none;color:var(--faint);font-family:'IBM P
     <div class="fb-note" style="margin-top:7px">Tap a set to load its groups, then enter Selected / Applicants for each. Run one characteristic per analysis.</div>
   </div>
   <button class="add-btn" onclick="addGroup()">+ Add group</button>
+  <button class="up-ex" style="width:100%;margin-top:8px" onclick="loadImpactExample()">⇆ Load example (shows adverse impact)</button>
   <button class="run-btn" onclick="safeRun(runImpact,'impact-err')">Run analysis</button>
   <div class="err" id="impact-err"></div>
   <div class="result" id="impact-result"></div>
@@ -286,6 +321,7 @@ footer .f-diag{background:none;border:none;color:var(--faint);font-family:'IBM P
   <div class="uprow">
     <input type="file" id="proxy-file" class="ufile" accept=".txt,.text,.md,.csv,.pdf,.doc,.docx,.rtf" onchange="handleUpload(this,'proxy-text','proxy-ustat')">
     <button type="button" class="up-btn" onclick="document.getElementById('proxy-file').click()">⇪ Upload résumé / document</button>
+    <button type="button" class="up-ex" onclick="loadExample('proxy-text','proxy','proxy-ustat')">⇆ Load example</button>
     <button type="button" class="up-clear" onclick="document.getElementById('proxy-text').value='';document.getElementById('proxy-ustat').textContent='';">Clear</button>
     <span class="ustat" id="proxy-ustat"></span>
   </div>
@@ -318,6 +354,7 @@ footer .f-diag{background:none;border:none;color:var(--faint);font-family:'IBM P
   <div class="uprow">
     <input type="file" id="lang-file" class="ufile" accept=".txt,.text,.md,.csv,.pdf,.doc,.docx,.rtf" onchange="handleUpload(this,'lang-text','lang-ustat')">
     <button type="button" class="up-btn" onclick="document.getElementById('lang-file').click()">⇪ Upload posting / document</button>
+    <button type="button" class="up-ex" onclick="loadExample('lang-text','lang','lang-ustat')">⇆ Load example</button>
     <button type="button" class="up-clear" onclick="document.getElementById('lang-text').value='';document.getElementById('lang-ustat').textContent='';">Clear</button>
     <span class="ustat" id="lang-ustat"></span>
   </div>
@@ -377,6 +414,7 @@ footer .f-diag{background:none;border:none;color:var(--faint);font-family:'IBM P
   <div class="uprow">
     <input type="file" id="rewrite-file" class="ufile" accept=".txt,.text,.md,.csv,.pdf,.doc,.docx,.rtf" onchange="handleUpload(this,'rewrite-text','rewrite-ustat')">
     <button type="button" class="up-btn" onclick="document.getElementById('rewrite-file').click()">⇪ Upload résumé / application</button>
+    <button type="button" class="up-ex" onclick="loadExample('rewrite-text','rewrite','rewrite-ustat')">⇆ Load example</button>
     <button type="button" class="up-clear" onclick="document.getElementById('rewrite-text').value='';document.getElementById('rewrite-ustat').textContent='';">Clear</button>
     <span class="ustat" id="rewrite-ustat"></span>
   </div>
@@ -395,6 +433,33 @@ footer .f-diag{background:none;border:none;color:var(--faint);font-family:'IBM P
   <details><summary>Deep Dive · Pros &amp; Cons</summary><div class="panel-body">
     <p>Rewriting puts the applicant on the other side of the screening algorithm — using the same proxy map that discriminates, in reverse, to defend them.</p>
     <div class="pc-grid"><div class="pc-col pro"><h4>Strengths</h4><ul><li>Turns diagnosis into a usable document</li><li>Strictly truthful — no fabrication</li><li>Removes triggers law already disfavors</li><li>Keeps the applicant in control of identity</li></ul></div><div class="pc-col con"><h4>Limitations</h4><ul><li>Rule-based, not a human editor — review every line</li><li>Cannot fix an unqualified match to a role</li><li>A name itself can proxy race; this can't change that</li><li>Some employers lawfully require certain disclosures</li></ul></div></div>
+  </div></details>
+</section>
+
+<section class="screen" id="d-legal">
+  <button class="back" onclick="show('home')">‹ All instruments</button>
+  <div class="d-head"><h2>Legal Pathfinder</h2></div>
+  <div class="mission"><div class="m-label">▸ Mission Brief</div><div class="m-text">You found the bias. This tells you what the law says about it, what you would need to show, which agency hears it and how long you have, and where to get real legal help — so a wrong outcome can actually be challenged, not just absorbed.</div></div>
+  <div class="legal-warn"><div class="lw-label">⚖ Read this first — this is not legal advice</div><div class="lw-text">This is <strong>general legal information, not legal advice</strong>, and using it creates no lawyer–client relationship. Laws, deadlines, and procedures change and vary by state and by the facts of your case. For advice on your own situation, talk to a licensed attorney or one of the legal-aid organizations named below. <strong>Deadlines can be short — act promptly.</strong></div></div>
+  <label>What area was the decision in?</label>
+  <select class="legal-sel" id="legal-domain">
+    <option value="employment">Employment — hiring, firing, promotion, pay</option>
+    <option value="housing">Housing — renting, buying, tenant screening</option>
+    <option value="credit">Credit &amp; lending — loans, cards, mortgages, insurance</option>
+    <option value="education">Education — admissions, discipline, programs</option>
+    <option value="publicbenefits">Public benefits — government aid, eligibility</option>
+    <option value="other">Something else / not sure</option>
+  </select>
+  <button class="run-btn" onclick="safeRun(runLegal,'legal-err')">Build my legal pathway</button>
+  <div class="err" id="legal-err"></div>
+  <div class="result" id="legal-result"></div>
+  <details><summary>How to use this</summary><div class="panel-body">
+    <p><strong>Pick the area</strong> the decision was in, then read the pathway. It names the law that applies, what proving bias generally takes, the agency that handles it, the filing deadline, the immediate steps to challenge the outcome, and free legal help.</p>
+    <p><strong>It is information, not representation.</strong> It cannot weigh the specific facts of your case — a lawyer does that. Use it to understand your options and to walk into that conversation already prepared, with your evidence organized.</p>
+  </div></details>
+  <details><summary>Deep Dive · What "disparate impact" means for your claim</summary><div class="panel-body">
+    <p>Most algorithmic-bias claims run through the <strong>disparate-impact</strong> framework from <em>Griggs v. Duke Power Co.</em> (1971): a practice that looks neutral but falls harder on a protected group can be unlawful <strong>even with no intent to discriminate</strong> — effect is what matters.</p>
+    <p>The pattern is usually three steps: <strong>(1)</strong> you identify a specific practice or tool and show it produces a disparity; <strong>(2)</strong> the other side tries to show the practice is job-related / a business necessity; <strong>(3)</strong> you can still win by showing a <strong>less-discriminatory alternative</strong> existed and wasn't used. The detectors in this suite are built to help you document step 1.</p>
   </div></details>
 </section>
 
@@ -423,7 +488,7 @@ footer .f-diag{background:none;border:none;color:var(--faint);font-family:'IBM P
 <footer>
   <div class="f-brand">⁂ KR0M3D1A CORP · Digital ARC®</div>
   <div class="f-legal">Super Bias Detector · Part of Masterisk_Asterisk :: THE DIGITAL RECKONING<br>© 2026 Edward Craig Callender IV · CC BY-NC-SA 4.0 · All analysis runs locally on your device.</div>
-  <div class="f-legal" style="margin-top:6px;color:var(--gold-deep)">PRO · Firmware 2.5.0 · 2026-11-24</div>
+  <div class="f-legal" style="margin-top:6px;color:var(--gold-deep)">PRO · Firmware 2.6.0 · 2026-11-28</div>
   <button class="f-diag" onclick="show('diagnostics')">Diagnostics &amp; self-test</button>
 </footer>
 </div>
@@ -431,12 +496,12 @@ footer .f-diag{background:none;border:none;color:var(--faint);font-family:'IBM P
 <script>
 var Store={get:function(k,def){try{var v=localStorage.getItem(k);return v?JSON.parse(v):def;}catch(e){logErr('store.get',e);return def;}},set:function(k,val){try{localStorage.setItem(k,JSON.stringify(val));return true;}catch(e){logErr('store.set',e);return false;}}};
 function logErr(where,e){try{var log=Store.get('bias_errlog',[]);log.unshift({t:Date.now(),where:where,msg:(e&&e.message)||String(e)});Store.set('bias_errlog',log.slice(0,50));}catch(_){}}
-var FIRMWARE='2.5.0 · 2026-11-24';
+var FIRMWARE='2.6.0 · 2026-11-28';
 window.onerror=function(msg,src,line,col,err){logErr('window:'+(line||'?')+':'+(col||'?'),err||msg);return false;};
 window.addEventListener('unhandledrejection',function(e){logErr('promise',(e&&e.reason)||'unhandled');});
 function saveHistory(tool,summary,score){var h=Store.get('bias_history',[]);h.unshift({tool:tool,summary:summary,score:score,t:Date.now()});Store.set('bias_history',h.slice(0,100));}
 function safeRun(fn,errId){try{fn();}catch(e){logErr(fn.name,e);var el=document.getElementById(errId);if(el){el.textContent='⚠ Something went wrong running this detector. It has been logged. Please check your inputs and try again.';el.classList.add('show');}}}
-function show(id){document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('active');});var t=document.getElementById(id);if(t)t.classList.add('active');var subs={home:'Four instruments · one suite','d-impact':'01 · Four-Fifths Rule','d-proxy':'02 · Deep Scrub','d-lang':'03 · Language','d-audit':'04 · Governance','d-rewrite':'05 · Fair-Chance Rewriter',history:'Local scan history',diagnostics:'Engine self-test'};document.getElementById('header-sub').textContent=subs[id]||'';var fl=document.getElementById('fw-line');if(fl)fl.textContent='Firmware '+FIRMWARE+' \u00b7 engine ready';window.scrollTo({top:0,behavior:'smooth'});}
+function show(id){document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('active');});var t=document.getElementById(id);if(t)t.classList.add('active');var subs={home:'Four instruments · one suite','d-impact':'01 · Four-Fifths Rule','d-proxy':'02 · Deep Scrub','d-lang':'03 · Language','d-audit':'04 · Governance','d-rewrite':'05 · Fair-Chance Rewriter','d-legal':'06 · Legal Pathfinder',history:'Local scan history',diagnostics:'Engine self-test'};document.getElementById('header-sub').textContent=subs[id]||'';var fl=document.getElementById('fw-line');if(fl)fl.textContent='Firmware '+FIRMWARE+' \u00b7 engine ready';window.scrollTo({top:0,behavior:'smooth'});}
 function getVal(el){if(!el)return NaN;var v=el.value.trim();if(v==='')return NaN;var n=Number(v);return isFinite(n)?n:NaN;}
 
 /* ===== READING LEVEL (adaptive explanations) ===== */
@@ -631,6 +696,105 @@ function runRewrite(){
 function copyOut(btn){var t=document.getElementById('rewrite-out');if(!t)return;try{t.select();document.execCommand('copy');}catch(e){}try{if(navigator.clipboard)navigator.clipboard.writeText(t.value);}catch(e){}if(btn){var o=btn.textContent;btn.textContent='✓ Copied';setTimeout(function(){btn.textContent=o;},1500);}}
 function downloadOut(){var t=document.getElementById('rewrite-out');if(!t)return;try{var blob=new Blob([t.value],{type:'text/plain'});var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='resume-cleaned.txt';document.body.appendChild(a);a.click();setTimeout(function(){document.body.removeChild(a);URL.revokeObjectURL(a.href);},120);}catch(e){logErr('downloadOut',e);}}
 function rescanOut(){var t=document.getElementById('rewrite-out'),box=document.getElementById('rewrite-rescan');if(!t||!box)return;var txt=t.value,f=[],seen={};PROXIES.forEach(function(p){p.re.lastIndex=0;if(p.re.test(txt)){if(!seen[p.cat]){seen[p.cat]=1;f.push(p.cat);}}p.re.lastIndex=0;});box.innerHTML='<div class="rw-head">Re-scan result</div>'+(f.length?('<div class="verdict warn"><div class="v-label">'+f.length+' proxy categor'+(f.length>1?'ies':'y')+' still present</div><div class="v-text">'+esc(f.join(' · '))+'. Some may be unavoidable (a name, a legally required field) or a judgment call. Edit above and re-scan.</div></div>'):'<div class="verdict pass"><div class="v-label">Clean — no documented proxy patterns remain</div><div class="v-text">A clean scan lowers risk; it is not a guarantee. Your name and other unchangeable facts can still carry signal.</div></div>');box.scrollIntoView({behavior:'smooth',block:'nearest'});}
+
+/* ===== LOADED EXAMPLES ===== */
+var EXAMPLES={
+proxy:"APPLICANT INTAKE — SAMPLE (illustrative only)\n\nName: Maria Gonzalez\nAddress: 2140 Martin Luther King Jr Blvd, Oakland, CA 94607\nDate of birth: 08/14/1979\nMarital status: Married, two children\nPhoto: attached\n\nEducation: B.A., State University, graduated 2001\nCurrent salary: $58,000\nEnglish: non-native speaker\n\nScreening notes: Employment gap 2012–2014 (caregiving). Candidate is a recent graduate of a community-college program. Role requires the applicant be able to lift 50 lbs and stand for long periods. Attends services at a local congregation. ZIP code used for neighborhood risk scoring.",
+lang:"JOB POSTING — SAMPLE (illustrative only)\n\nWe're hiring a young, energetic rockstar developer — a true ninja who thrives in a fast-paced, aggressive, competitive environment. Must be a digital native and recent graduate. He should be able to stand for long periods and be a native English speaker. We hire for culture fit above all. A salesman mentality is a plus. No employment gaps.",
+rewrite:"JAMAL WASHINGTON\n3912 Crenshaw Boulevard, Los Angeles, CA 90008\nDate of Birth: 04/22/1981  ·  Marital Status: Married\nPhoto attached\nCurrent Salary: $64,000  ·  Desired Salary: $75,000\n\nEDUCATION\nB.S. Business Administration, State University — Graduated 2003\nA.A. Accounting, City College — Class of 2000\n\nEXPERIENCE\nSenior Salesman, Regional Retail Group, 2016–present\n- Led manpower planning across four stores\nForeman, Warehouse Operations, 2009–2015\n\nCareer gap 2007–2009 (stay-at-home caregiver)\n\nAFFILIATIONS\nPresident, Black Business Students Association scholarship chapter\n\nNative English speaker."
+};
+function loadExample(targetId,key,statusId){var t=document.getElementById(targetId);if(!t)return;t.value=EXAMPLES[key]||'';if(statusId&&typeof setU==='function')setU(statusId,'ok','✓ Example loaded — now run the detector to see it work.');try{t.scrollIntoView({behavior:'smooth',block:'nearest'});}catch(e){}}
+function loadImpactExample(){var wrap=document.getElementById('impact-groups');if(wrap)wrap.innerHTML='';addGroup('White',95,190);addGroup('Black / African American',30,100);addGroup('Hispanic / Latino',35,100);addGroup('Asian',44,100);var e=document.getElementById('impact-err');if(e)e.classList.remove('show');try{wrap.scrollIntoView({behavior:'smooth',block:'nearest'});}catch(_){}}
+
+/* ===== LEGAL PATHFINDER (Instrument 06) ===== */
+var LAW={
+employment:{name:'Employment & Hiring',
+ laws:'<strong>Title VII of the Civil Rights Act of 1964</strong> (race, color, religion, sex, national origin), the <strong>Age Discrimination in Employment Act (ADEA)</strong> for workers 40 and over, and the <strong>Americans with Disabilities Act (ADA)</strong>. The EEOC has issued guidance applying all three to AI and automated hiring tools.',
+ show:'that a specific tool or policy — an automated résumé screen, a test, a scoring model — selected your group at a materially lower rate (for example, below the four-fifths / 80% mark from Instrument 01), and that the employer cannot show the tool is job-related and necessary for the business, or that a less-discriminatory alternative was available.',
+ agency:'EEOC (U.S. Equal Employment Opportunity Commission)',
+ deadline:'Generally <strong>180 days</strong> from the discriminatory act — extended to <strong>300 days</strong> in states with their own fair-employment agency. After the EEOC issues a right-to-sue letter you have 90 days to file in court.',
+ link:'https://www.eeoc.gov/filing-charge-discrimination',linktext:'eeoc.gov/filing-charge-discrimination',
+ state:'California: Civil Rights Department',statelink:'https://calcivilrights.ca.gov/complaintprocess/',
+ precedent:'<em>EEOC v. iTutorGroup</em> ($365,000, 2023) — recruiting software auto-rejected women over 55 and men over 60. <em>Mobley v. Workday</em> — a federal court let discrimination claims proceed against the <em>maker</em> of a hiring algorithm, not just the employer.',
+ help:'<li><strong>NAACP Legal Defense Fund</strong> — <a href="https://www.naacpldf.org" target="_blank" rel="noopener">naacpldf.org</a>; <strong>Lawyers’ Committee for Civil Rights Under Law</strong> — <a href="https://www.lawyerscommittee.org" target="_blank" rel="noopener">lawyerscommittee.org</a>.</li>'},
+housing:{name:'Housing',
+ laws:'The <strong>Fair Housing Act (FHA)</strong> (race, color, national origin, religion, sex, familial status, disability). Tenant-screening algorithms and targeted-advertising systems are both covered.',
+ show:'that a screening tool, score, or ad-delivery system treated your protected group worse — denials, worse terms, or never being shown the listing at all — without a substantial, legitimate, non-discriminatory justification that could not be met a less-discriminatory way.',
+ agency:'HUD (U.S. Dept. of Housing and Urban Development), Office of Fair Housing (FHEO)',
+ deadline:'File a HUD complaint within <strong>1 year</strong> of the act; a federal lawsuit generally within <strong>2 years</strong>.',
+ link:'https://www.hud.gov/program_offices/fair_housing_equal_opp/online-complaint',linktext:'hud.gov — file a complaint',
+ state:'Your state or local fair-housing agency can also take the complaint',statelink:'https://www.hud.gov/program_offices/fair_housing_equal_opp/partners/FHAP/agencies',
+ precedent:'<em>Louis v. SafeRent Solutions</em> ($2.275M, 2024) — a tenant-screening score that disadvantaged voucher holders and applicants of color; settlement required validation of the model. <em>United States v. Meta</em> — ad-delivery that steered housing ads by protected class.',
+ help:'<li><strong>National Fair Housing Alliance</strong> — <a href="https://nationalfairhousing.org" target="_blank" rel="noopener">nationalfairhousing.org</a> (find your local fair-housing center).</li>'},
+credit:{name:'Credit & Lending',
+ laws:'The <strong>Equal Credit Opportunity Act (ECOA)</strong> and, for mortgages and housing-related credit, the <strong>Fair Housing Act</strong>. Lenders must also give you specific reasons for an adverse decision — and that duty applies even when a model or algorithm made the call.',
+ show:'that an automated underwriting or scoring system produced worse outcomes — denial, higher rate, lower limit — for your protected group, or used a proxy (like ZIP code) that stands in for one, without a legitimate justification that could not be achieved a less-discriminatory way.',
+ agency:'CFPB (Consumer Financial Protection Bureau); the DOJ handles pattern-or-practice lending cases',
+ deadline:'ECOA court claims generally must be brought within a limited window (often up to 5 years) — confirm promptly, because it depends on the claim and jurisdiction. You can complain to the CFPB at any time.',
+ link:'https://www.consumerfinance.gov/complaint/',linktext:'consumerfinance.gov/complaint',
+ state:'Your state attorney general and state banking regulator also take complaints',statelink:'https://www.consumerfinance.gov/complaint/',
+ precedent:'ECOA requires a lender to state the <em>specific</em> reasons for denial; the CFPB has said a creditor cannot hide behind "the algorithm" to avoid giving real, accurate reasons.',
+ help:'<li><strong>National Consumer Law Center</strong> — <a href="https://www.nclc.org" target="_blank" rel="noopener">nclc.org</a>.</li>'},
+education:{name:'Education',
+ laws:'<strong>Title VI</strong> (race, color, national origin), <strong>Title IX</strong> (sex), and <strong>Section 504 / ADA</strong> (disability) for schools that receive federal funds — covering automated admissions, discipline-risk, and program-placement tools.',
+ show:'that an automated tool produced materially worse outcomes for your protected group in admissions, discipline, or placement, without an adequate educational justification.',
+ agency:'U.S. Department of Education, Office for Civil Rights (OCR)',
+ deadline:'Generally file with OCR within <strong>180 days</strong> of the act (waivers are possible for good cause).',
+ link:'https://www.ed.gov/laws-and-policy/civil-rights-laws/how-file-discrimination-complaint-office-civil-rights',linktext:'ed.gov — OCR complaint',
+ state:'Your state education agency may also have a complaint process',statelink:'https://www.ed.gov/laws-and-policy/civil-rights-laws/how-file-discrimination-complaint-office-civil-rights',
+ precedent:'OCR enforces the same disparate-impact principles under Title VI regulations; automated tools do not get an exception.',
+ help:'<li><strong>National Center for Youth Law</strong> and local education-rights clinics can help; find legal aid below.</li>'},
+publicbenefits:{name:'Public Benefits',
+ laws:'The <strong>Due Process</strong> and <strong>Equal Protection</strong> clauses of the Fourteenth Amendment, plus the statutes governing the specific program (and Title VI where federal funds are involved). You generally have a right to <strong>notice and a fair hearing</strong> before benefits are cut by an automated system.',
+ show:'that an automated eligibility or fraud-detection system cut or denied benefits wrongly or with a disparate effect, and/or that you were not given adequate notice and a chance to contest it.',
+ agency:'The agency that runs the program (state or county), via its fair-hearing/appeal process',
+ deadline:'Appeal windows for benefits are often very short — sometimes <strong>10 to 90 days</strong>. Read the notice for the exact deadline and request a hearing immediately; ask whether benefits continue during appeal.',
+ link:'https://www.lawhelp.org',linktext:'lawhelp.org — find benefits help',
+ state:'Your county/state benefits office must provide an appeal / fair-hearing form',statelink:'https://www.lawhelp.org',
+ precedent:'Courts have struck down automated benefits-termination systems that failed to give claimants adequate, understandable notice of <em>why</em> they were cut.',
+ help:'<li><strong>Your local Legal Aid society</strong> is the fastest route for benefits appeals — see below.</li>'},
+other:{name:'General / Not Sure',
+ laws:'Which law applies depends on the setting. Where a company used a deceptive or unfair automated practice, the <strong>FTC</strong> has authority; your <strong>state attorney general</strong> and state civil-rights agency may also. Civil-rights statutes (Title VI/VII, FHA, ECOA, ADA) each cover a specific domain.',
+ show:'that an automated decision treated you worse on the basis of — or using a proxy for — a protected characteristic (race, color, national origin, religion, sex, age 40+, disability, familial status).',
+ agency:'FTC for unfair/deceptive practices; your state attorney general; the civil-rights agency for the relevant domain',
+ deadline:'Deadlines vary widely and can be short. Document everything now and get advice quickly.',
+ link:'https://reportfraud.ftc.gov',linktext:'reportfraud.ftc.gov',
+ state:'Your state attorney general’s consumer and civil-rights divisions',statelink:'https://www.usa.gov/state-attorney-general',
+ precedent:'The FTC has warned that companies remain responsible for discriminatory or deceptive outcomes produced by their algorithms.',
+ help:'<li><strong>ACLU</strong> — <a href="https://www.aclu.org" target="_blank" rel="noopener">aclu.org</a> takes systemic algorithmic-discrimination matters.</li>'}
+};
+function runLegal(){
+  var err=document.getElementById('legal-err'),res=document.getElementById('legal-result');
+  err.classList.remove('show');res.classList.remove('show');
+  var d=document.getElementById('legal-domain').value,L=LAW[d];
+  if(!L){return showErr(err,'Choose an area to build your legal pathway.');}
+  var pursue='<div class="lg-block"><h4>Challenge the outcome now — before and alongside any filing</h4><ul>'
+    +'<li><strong>Ask for a human review.</strong> In writing, request that a person — not the system — re-decide, and ask them to explain the decision.</li>'
+    +'<li><strong>Demand the reasons and the data.</strong> Ask what factors drove the decision and to see or correct the data used. In credit, the lender must give specific reasons by law.</li>'
+    +'<li><strong>Put everything in writing and keep copies.</strong> Email creates a dated record; note names, dates, and what was said.</li>'
+    +'<li><strong>Appeal through the internal process</strong> if one exists — but don’t let an internal appeal run out the clock on the official deadline below.</li>'
+    +'<li><strong>Then file and/or get counsel.</strong> Filing with the agency and talking to a lawyer can happen at the same time.</li></ul></div>';
+  var evidence='<div class="lg-block"><h4>Evidence to preserve</h4><ul>'
+    +'<li>The decision itself — letter, email, screen, or score — with the date.</li>'
+    +'<li>The application, posting, or form, and any mention of an automated tool, score, or "AI".</li>'
+    +'<li>Who/what was involved, and anything said about why.</li>'
+    +'<li>Your detector results from this suite (export or screenshot them) as documentation of the pattern.</li>'
+    +'<li>Anyone similarly situated who was treated differently.</li></ul></div>';
+  var help='<div class="lg-block"><h4>Free &amp; low-cost legal help</h4><ul>'
+    +'<li><strong>Legal aid near you</strong> — <a href="https://www.lawhelp.org" target="_blank" rel="noopener">lawhelp.org</a> or <a href="https://www.lsc.gov/about-lsc/what-legal-aid/get-legal-help" target="_blank" rel="noopener">lsc.gov</a>.</li>'
+    +L.help
+    +'<li>Many civil-rights and employment lawyers take these cases on <strong>contingency</strong> (no fee unless you win) or offer a free consult.</li></ul></div>';
+  var html='<div class="verdict pass"><div class="v-label">Legal pathway · '+esc(L.name)+'</div><div class="v-text">General information to orient you and help you get real legal help. Not legal advice. Deadlines can be short — act promptly.</div></div>';
+  html+='<div class="lg-block"><h4>The law that applies</h4><p>'+L.laws+'</p></div>';
+  html+='<div class="lg-block"><h4>What you would generally need to show</h4><p>Under the disparate-impact framework, '+L.show+'</p></div>';
+  html+='<div class="lg-block"><h4>Where to file &amp; by when</h4><p><strong>'+esc(L.agency)+'</strong><br>'+L.deadline+'<br><a href="'+L.link+'" target="_blank" rel="noopener">'+esc(L.linktext)+'</a><br><span style="color:var(--faint)">'+esc(L.state)+'</span> — <a href="'+L.statelink+'" target="_blank" rel="noopener">link</a></p></div>';
+  html+=pursue+evidence+help;
+  html+='<div class="lg-block"><h4>Relevant precedent</h4><p>'+L.precedent+'</p></div>';
+  html+='<p class="note"><strong>Again: this is general information, not legal advice, and deadlines vary.</strong> Confirm the current deadline for your situation with the agency or a lawyer before relying on it.</p>';
+  html+=feedbackWidget('legal');
+  res.innerHTML=html;res.classList.add('show');res.scrollIntoView({behavior:'smooth',block:'nearest'});
+  saveHistory('Legal Pathfinder',L.name+' pathway generated',L.name.toUpperCase());
+}
 
 /* ===== FILE UPLOAD / TEXT EXTRACTION (Firmware 2.4.0) ===== */
 var _scriptCache={};

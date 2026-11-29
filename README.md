@@ -10,17 +10,18 @@ Live: [masterisk-asterisk-eight.vercel.app](https://masterisk-asterisk-eight.ver
 
 A production-grade bias detection and remediation platform that scans any document — resumes, loan applications, housing screenings, voter targeting materials — for proxy variables that produce discriminatory outcomes. The system maps 22+ categories of proxy variables to federal anti-discrimination statutes.
 
-### The Super Bias Detector (Firmware 2.5.0)
+### The Super Bias Detector (Firmware 2.6.0)
 
-A standalone, self-contained suite of five instruments. The public FREE tier ships in this repo as `super-bias-detector.html`; the full PRO tier is offered by subscription at [cyberfaq.net](https://cyberfaq.net/shop).
+A standalone, self-contained suite of six instruments. Both tiers ship in this repo — the FREE tier as `super-bias-detector.html` and the full PRO tier as `super-bias-detector-pro.html`; PRO is also offered by subscription at [cyberfaq.net](https://cyberfaq.net/shop).
 
 1. **Disparate Impact Calculator** — applies the EEOC four-fifths rule (29 C.F.R. § 1607.4(D)) alongside standard fairness metrics modeled on IBM AI Fairness 360 and Microsoft Fairlearn.
 2. **Proxy Variable Scanner** — flags neutral-looking fields that proxy a protected trait.
 3. **Biased Language Detector** — surfaces coded, exclusionary wording in postings and notices.
 4. **Accountability Audit** — scores a system on disclosure, explanation, appeal, and auditing.
 5. **Fair-Chance Rewriter** — detects the bias triggers in a résumé or application and *truthfully* rewrites it: it strips age, ZIP/address, and coded-language proxies, fabricates nothing, and leaves every identity signal to the applicant's own choice — so a qualified person is read on the merits rather than filtered out by proxy.
+6. **Legal Pathfinder** — guided legal *information* (not legal advice) for a detected bias: the laws that apply by domain, what you'd need to show under the disparate-impact framework, the agency to file with and the deadline, immediate steps to challenge the outcome, and free legal-aid resources.
 
-Résumés and applications can be uploaded directly (PDF, Word, or plain text) for scanning and cleanup.
+Every text detector has **loaded examples** (one tap fills a realistic, bias-laden sample) and **direct file upload** (PDF, Word, or plain text). The home screen carries a stakes explainer and an honest **real-world benchmarks** section (Microsoft Fairlearn, IBM AIF360, AWS SageMaker Clarify and Amazon's scrapped 2018 recruiting tool, Google's fairness tools, the autonomous-vehicle detection gap, and the 2023 DOJ action against SpaceX).
 
 ### Platform Features
 

@@ -170,6 +170,17 @@ footer .f-diag{background:none;border:none;color:var(--faint);font-family:'IBM P
 .ustat.ok{color:var(--green)}
 .ustat.busy{color:var(--gold)}
 .ustat.bad{color:var(--red)}
+.up-ex{background:transparent;border:1px solid var(--green);color:var(--green);border-radius:8px;padding:9px 12px;font-family:'IBM Plex Mono',monospace;font-size:0.64rem;letter-spacing:0.5px;cursor:pointer;text-transform:uppercase}
+.up-ex:hover{background:rgba(63,178,122,0.12)}
+.stakes{border:1px solid var(--red);background:rgba(201,52,46,0.07);border-radius:12px;padding:16px 18px;margin:0 0 16px}
+.stakes .s-label{font-family:'IBM Plex Mono',monospace;font-size:0.64rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--red);margin-bottom:8px}
+.stakes p{font-size:0.9rem;line-height:1.6;color:var(--text);margin:0 0 8px}
+.stakes .clock{font-family:'IBM Plex Mono',monospace;color:var(--gold);font-weight:700}
+.bench{border-left:3px solid var(--gold);background:var(--surface);border-radius:0 8px 8px 0;padding:11px 13px;margin:9px 0}
+.bench h4{font-family:'IBM Plex Mono',monospace;font-size:0.8rem;color:var(--gold);margin:0 0 4px;letter-spacing:0.3px}
+.bench p{font-size:0.8rem;color:var(--dim);margin:0;line-height:1.5}
+.bench .tag-ok{color:var(--green);font-weight:600}
+.bench .tag-bad{color:var(--red);font-weight:600}
 </style>
 </head>
 <body>
@@ -183,14 +194,28 @@ footer .f-diag{background:none;border:none;color:var(--faint);font-family:'IBM P
 
 <section class="screen active" id="home">
   <p class="intro">Choose an instrument. Each runs a transparent, rule-based test for a distinct kind of algorithmic bias, explains the law behind it, and — if bias is indicated — tells you exactly where to turn. <strong>Nothing you enter leaves your device.</strong></p>
+  <div class="stakes"><div class="s-label">▸ Why this matters — the clock</div>
+<p>A biased algorithm doesn't just deny one application. It compounds. A job filtered out at the résumé stage is <span class="clock">lost wages</span>; lost wages are a <span class="clock">home never bought</span>; a home never bought is <span class="clock">equity and generational wealth never built</span>. One silent filter can set a person back <span class="clock">10, 20, 30, 40 years</span> — and when the same proxy runs against a whole race, a whole nation, or a minority at scale, it sets that entire group back a generation, quietly, with no one ever told why.</p>
+<p>This is the new architecture of exclusion: no sign on the door, no name on the rejection — just a pattern, repeated millions of times, that looks neutral and lands on the same people every time. Detecting it is how the clock gets stopped before the loss becomes permanent.</p></div>
   <div class="grid">
     <button class="tool-card" onclick="show('d-impact')"><div class="tc-top"><div class="tc-icon">⚖️</div><span class="tc-num">01</span></div><h3>Disparate Impact Calculator</h3><p>Applies the EEOC four-fifths (80%) rule to selection rates across groups. Flags adverse impact in hiring, admissions, or approvals.</p><div class="tc-go">Open instrument →</div></button>
     <a class="tool-card locked" href="https://cyberfaq.net/shop" target="_blank" rel="noopener"><div class="tc-top"><div class="tc-icon">🔒</div><span class="tc-num">02 · PRO</span></div><h3>Proxy Variable Scanner</h3><p>Reads a résumé, application, or feature list and flags hidden variables that can proxy a protected characteristic.</p><div class="tc-go" style="color:var(--gold)">Unlock in PRO →</div></a>
     <button class="tool-card" onclick="show('d-lang')"><div class="tc-top"><div class="tc-icon">📝</div><span class="tc-num">03</span></div><h3>Biased Language Detector</h3><p>Scans a posting or notice for coded, exclusionary wording that discourages protected groups from applying.</p><div class="tc-go">Open instrument →</div></button>
     <a class="tool-card locked" href="https://cyberfaq.net/shop" target="_blank" rel="noopener"><div class="tc-top"><div class="tc-icon">🔒</div><span class="tc-num">04 · PRO</span></div><h3>Accountability Audit</h3><p>Scores an automated system on disclosure, explanation, appeal, and bias auditing — the safeguards of a legible decision.</p><div class="tc-go" style="color:var(--gold)">Unlock in PRO →</div></a>
     <a class="tool-card locked" href="https://cyberfaq.net/shop" target="_blank" rel="noopener"><div class="tc-top"><div class="tc-icon">🔒</div><span class="tc-num">05 · PRO</span></div><h3>Fair-Chance Rewriter</h3><p>Detects the bias triggers in your résumé or application, then truthfully rewrites it to clear automated screening — so you're read on the merits, not filtered out by proxy.</p><div class="tc-go" style="color:var(--gold)">Unlock in PRO →</div></a>
+    <a class="tool-card locked" href="https://cyberfaq.net/shop" target="_blank" rel="noopener"><div class="tc-top"><div class="tc-icon">🔒</div><span class="tc-num">06 · PRO</span></div><h3>Legal Pathfinder</h3><p>The law that applies to a bias you've found, what you'd need to show, which agency to file with and by when, and where to get free legal help. Not legal advice.</p><div class="tc-go" style="color:var(--gold)">Unlock in PRO →</div></a>
   </div>
-  <div class="mission" style="margin-top:18px;text-align:center"><div class="m-label">▸ Upgrade to PRO</div><div class="m-text">Unlock all five instruments — including the Fair-Chance Rewriter that cleans up your résumé — plus saved scan history and exportable audit reports. <a href="https://cyberfaq.net/shop" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:none;font-weight:600">Get the full Bias Detection Suite →</a></div></div>
+  <div class="mission" style="margin-top:18px;text-align:center"><div class="m-label">▸ Upgrade to PRO</div><div class="m-text">Unlock all six instruments — including the Fair-Chance Rewriter that cleans up your résumé and the Legal Pathfinder that shows you how to fight back — plus saved scan history and exportable audit reports. <a href="https://cyberfaq.net/shop" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:none;font-weight:600">Get the full Bias Detection Suite →</a></div></div>
+  <details style="margin-top:14px"><summary>Real-world benchmarks — how the giants handle algorithmic bias</summary><div class="panel-body">
+<p>This suite's methods mirror what established players actually use — and where the public record is uneven, that is worth seeing too.</p>
+<div class="bench"><h4>Microsoft — Fairlearn <span class="tag-ok">· tooling</span></h4><p>Ships Fairlearn, an open-source toolkit to measure and reduce group-fairness gaps, as part of its Responsible AI program.</p></div>
+<div class="bench"><h4>IBM — AI Fairness 360 <span class="tag-ok">· tooling</span></h4><p>The open-source AIF360 library implements disparate-impact and statistical-parity metrics — the same ones computed in this suite.</p></div>
+<div class="bench"><h4>Amazon — a cautionary tale <span class="tag-bad">· + tooling</span></h4><p>AWS offers SageMaker Clarify for bias detection — but Amazon also scrapped an internal AI recruiting tool in 2018 after it learned to downgrade résumés containing the word "women's."</p></div>
+<div class="bench"><h4>Google — Fairness Indicators <span class="tag-ok">· tooling</span></h4><p>Publishes the What-If Tool and Fairness Indicators for evaluating models across demographic groups.</p></div>
+<div class="bench"><h4>Tesla / autonomous vehicles — an open problem <span class="tag-bad">· risk</span></h4><p>Research has found object-detection models of the kind used in autonomous driving can detect pedestrians with darker skin tones less reliably.</p></div>
+<div class="bench"><h4>SpaceX — enforcement, not a program <span class="tag-bad">· risk</span></h4><p>No public bias-detection program; in 2023 the U.S. Department of Justice sued it for discouraging asylees and refugees from applying.</p></div>
+<p class="note">All public record: company documentation and reporting on these tools and cases.</p>
+</div></details>
   <details style="margin-top:14px"><summary>Reading across all four</summary><div class="panel-body">
 <p>These instruments measure different things, and their disagreements are where the truth usually is.</p>
 <p><strong>01 Disparate Impact</strong> asks: are the outcomes unequal? <strong>02 Proxy Scanner</strong> asks: could the inputs produce that inequality invisibly? <strong>03 Language</strong> asks: who was discouraged before applying? <strong>04 Audit</strong> asks: can anyone see or contest the decision?</p>
@@ -251,6 +276,7 @@ footer .f-diag{background:none;border:none;color:var(--faint);font-family:'IBM P
   <div class="uprow">
     <input type="file" id="proxy-file" class="ufile" accept=".txt,.text,.md,.csv,.pdf,.doc,.docx,.rtf" onchange="handleUpload(this,'proxy-text','proxy-ustat')">
     <button type="button" class="up-btn" onclick="document.getElementById('proxy-file').click()">⇪ Upload résumé / document</button>
+    <button type="button" class="up-ex" onclick="loadExample('proxy-text','proxy','proxy-ustat')">⇆ Load example</button>
     <button type="button" class="up-clear" onclick="document.getElementById('proxy-text').value='';document.getElementById('proxy-ustat').textContent='';">Clear</button>
     <span class="ustat" id="proxy-ustat"></span>
   </div>
@@ -281,6 +307,7 @@ footer .f-diag{background:none;border:none;color:var(--faint);font-family:'IBM P
   <div class="uprow">
     <input type="file" id="lang-file" class="ufile" accept=".txt,.text,.md,.csv,.pdf,.doc,.docx,.rtf" onchange="handleUpload(this,'lang-text','lang-ustat')">
     <button type="button" class="up-btn" onclick="document.getElementById('lang-file').click()">⇪ Upload posting / document</button>
+    <button type="button" class="up-ex" onclick="loadExample('lang-text','lang','lang-ustat')">⇆ Load example</button>
     <button type="button" class="up-clear" onclick="document.getElementById('lang-text').value='';document.getElementById('lang-ustat').textContent='';">Clear</button>
     <span class="ustat" id="lang-ustat"></span>
   </div>
@@ -348,7 +375,7 @@ footer .f-diag{background:none;border:none;color:var(--faint);font-family:'IBM P
 <footer>
   <div class="f-brand">⁂ KR0M3D1A CORP · Digital ARC®</div>
   <div class="f-legal">Super Bias Detector · Part of Masterisk_Asterisk :: THE DIGITAL RECKONING<br>© 2026 Edward Craig Callender IV · CC BY-NC-SA 4.0 · All analysis runs locally on your device.</div>
-  <div class="f-legal" style="margin-top:6px;color:var(--gold-deep)">Free Edition · Firmware 2.5.0 · 2026-11-24</div>
+  <div class="f-legal" style="margin-top:6px;color:var(--gold-deep)">Free Edition · Firmware 2.6.0 · 2026-11-28</div>
   <button class="f-diag" onclick="show('diagnostics')">Diagnostics &amp; self-test</button>
 </footer>
 </div>
@@ -356,7 +383,7 @@ footer .f-diag{background:none;border:none;color:var(--faint);font-family:'IBM P
 <script>
 var Store={get:function(k,def){try{var v=localStorage.getItem(k);return v?JSON.parse(v):def;}catch(e){logErr('store.get',e);return def;}},set:function(k,val){try{localStorage.setItem(k,JSON.stringify(val));return true;}catch(e){logErr('store.set',e);return false;}}};
 function logErr(where,e){try{var log=Store.get('bias_errlog',[]);log.unshift({t:Date.now(),where:where,msg:(e&&e.message)||String(e)});Store.set('bias_errlog',log.slice(0,50));}catch(_){}}
-var FIRMWARE='2.5.0 · 2026-11-24';
+var FIRMWARE='2.6.0 · 2026-11-28';
 window.onerror=function(msg,src,line,col,err){logErr('window:'+(line||'?'),err||msg);return false;};
 window.addEventListener('unhandledrejection',function(e){logErr('promise',(e&&e.reason)||'unhandled');});
 function saveHistory(tool,summary,score){var h=Store.get('bias_history',[]);h.unshift({tool:tool,summary:summary,score:score,t:Date.now()});Store.set('bias_history',h.slice(0,100));}
@@ -438,6 +465,13 @@ function exportReport(){
 }
 
 if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('service-worker.js').catch(function(e){logErr('sw',e);});});}
+/* ===== LOADED EXAMPLES ===== */
+var EXAMPLES={
+proxy:"APPLICANT INTAKE — SAMPLE (illustrative only)\n\nName: Maria Gonzalez\nAddress: 2140 Martin Luther King Jr Blvd, Oakland, CA 94607\nDate of birth: 08/14/1979\nMarital status: Married, two children\nPhoto: attached\n\nEducation: B.A., State University, graduated 2001\nCurrent salary: $58,000\nEnglish: non-native speaker\n\nScreening notes: Employment gap 2012–2014 (caregiving). Candidate is a recent graduate of a community-college program. Role requires the applicant be able to lift 50 lbs and stand for long periods. Attends services at a local congregation. ZIP code used for neighborhood risk scoring.",
+lang:"JOB POSTING — SAMPLE (illustrative only)\n\nWe're hiring a young, energetic rockstar developer — a true ninja who thrives in a fast-paced, aggressive, competitive environment. Must be a digital native and recent graduate. He should be able to stand for long periods and be a native English speaker. We hire for culture fit above all. A salesman mentality is a plus. No employment gaps."
+};
+function loadExample(targetId,key,statusId){var t=document.getElementById(targetId);if(!t)return;t.value=EXAMPLES[key]||'';if(statusId&&typeof setU==='function')setU(statusId,'ok','✓ Example loaded — now run the detector to see it work.');try{t.scrollIntoView({behavior:'smooth',block:'nearest'});}catch(e){}}
+
 /* ===== FILE UPLOAD / TEXT EXTRACTION (Firmware 2.4.0) ===== */
 var _scriptCache={};
 function loadScript(src,cb,err){
