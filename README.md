@@ -36,6 +36,7 @@ This repo is a static site served by Vercel (`vercel.json`, output directory `.`
 
 - `index.html` — the full THE DIGITAL RECKONING manifesto and GODMODE Deep Scrub scanner (site root)
 - `super-bias-detector.html` — the Super Bias Detector FREE tier, linked from the GODMODE section
+- `super-bias-detector-pro.html` — the Super Bias Detector PRO tier (all five instruments unlocked); also offered as the subscription edition at cyberfaq.net
 
 ### Legal Foundation
 

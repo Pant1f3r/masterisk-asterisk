@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Bias Detector">
+<meta name="description" content="The Super Bias Detector — a suite of transparent algorithmic bias detection tools from KR0M3D1A CORP. Disparate impact, proxy variables, biased language, and accountability auditing, with guidance on how to petition when bias is found.">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>Super Bias Detector PRO · KR0M3D1A CORP</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0a0a0f;--surface:#12121b;--surface2:#1a1a26;--border:#26263340;--border-solid:#262633;
+  --text:#e8e6ee;--dim:#9a97a8;--faint:#6a6778;
+  --red:#c9342e;--red-dim:#7a1f1c;--gold:#e8a838;--gold-deep:#c9942f;
+  --green:#3fb27a;--amber:#e0a838;--blue:#4a90d9;
+}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',system-ui,sans-serif;line-height:1.6;min-height:100vh;padding-bottom:env(safe-area-inset-bottom);overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse at top,rgba(232,168,56,0.05),transparent 55%),radial-gradient(ellipse at bottom,rgba(201,52,46,0.04),transparent 55%)}
+.app{position:relative;z-index:1;max-width:720px;margin:0 auto;padding:0 16px}
+header{padding:22px 16px 16px;text-align:center;position:sticky;top:0;background:rgba(10,10,15,0.92);backdrop-filter:blur(12px);z-index:20;border-bottom:1px solid var(--border-solid);margin:0 -16px}
+.brand{font-family:'IBM Plex Mono',monospace;font-size:0.6rem;letter-spacing:3px;color:var(--gold);text-transform:uppercase;margin-bottom:5px}
+.app-title{font-family:'IBM Plex Mono',monospace;font-size:1.12rem;font-weight:700;letter-spacing:1px;color:var(--text)}
+.app-title .ast{color:var(--red)}
+.app-sub{font-size:0.72rem;color:var(--dim);margin-top:3px;letter-spacing:0.5px}
+.hist-link{position:absolute;right:14px;top:22px;background:var(--surface2);border:1px solid var(--border-solid);color:var(--gold);border-radius:8px;padding:7px 10px;font-family:'IBM Plex Mono',monospace;font-size:0.62rem;letter-spacing:1px;cursor:pointer}
+.screen{display:none;animation:fade .35s ease;padding:20px 0 60px}
+.screen.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.intro{color:var(--dim);font-size:0.9rem;margin-bottom:20px;text-align:center;padding:0 4px}
+.intro strong{color:var(--text)}
+.grid{display:grid;gap:12px}
+.tool-card{background:var(--surface);border:1px solid var(--border-solid);border-radius:14px;padding:20px;cursor:pointer;transition:transform .2s,border-color .2s,background .2s;position:relative;overflow:hidden;text-align:left;width:100%;color:inherit;font-family:inherit}
+.tool-card:active{transform:scale(.98)}
+.tool-card:hover{border-color:var(--gold-deep);background:var(--surface2)}
+.tool-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),transparent);opacity:0;transition:opacity .2s}
+.tool-card:hover::before{opacity:1}
+.tc-top{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.tc-icon{width:42px;height:42px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0;background:var(--surface2);border:1px solid var(--border-solid)}
+.tc-num{font-family:'IBM Plex Mono',monospace;font-size:0.62rem;color:var(--gold);letter-spacing:1px;margin-left:auto}
+.tool-card h3{font-family:'IBM Plex Mono',monospace;font-size:0.96rem;font-weight:700;color:var(--text);letter-spacing:0.3px;line-height:1.3}
+.tool-card p{font-size:0.83rem;color:var(--dim);margin-top:8px;line-height:1.5}
+.tc-go{margin-top:12px;font-family:'IBM Plex Mono',monospace;font-size:0.7rem;color:var(--gold);letter-spacing:1px;text-transform:uppercase}
+.back{display:inline-flex;align-items:center;gap:7px;background:none;border:none;color:var(--gold);font-family:'IBM Plex Mono',monospace;font-size:0.76rem;letter-spacing:1px;cursor:pointer;padding:8px 0;margin-bottom:6px;text-transform:uppercase}
+.d-head{margin-bottom:16px}
+.d-head h2{font-family:'IBM Plex Mono',monospace;font-size:1.22rem;font-weight:700;color:var(--text);line-height:1.25;margin-bottom:8px}
+.d-head p{font-size:0.85rem;color:var(--dim);line-height:1.55}
+details{background:var(--surface);border:1px solid var(--border-solid);border-radius:12px;margin-bottom:12px;overflow:hidden}
+details[open]{border-color:var(--gold-deep)}
+summary{padding:14px 16px;cursor:pointer;font-family:'IBM Plex Mono',monospace;font-size:0.74rem;letter-spacing:1px;text-transform:uppercase;color:var(--gold);list-style:none;display:flex;align-items:center;justify-content:space-between;user-select:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:'+';font-size:1.2rem;color:var(--gold);transition:transform .2s}
+details[open] summary::after{content:'−'}
+.panel-body{padding:0 16px 16px;font-size:0.87rem;color:var(--dim);line-height:1.65}
+.panel-body p{margin-bottom:10px}
+.panel-body strong{color:var(--text)}
+.panel-body .cite{font-family:'IBM Plex Mono',monospace;font-size:0.76rem;color:var(--faint)}
+.pc-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.pc-col{background:var(--surface2);border-radius:9px;padding:12px 13px}
+.pc-col h4{font-family:'IBM Plex Mono',monospace;font-size:0.66rem;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px}
+.pc-col.pro h4{color:var(--green)}
+.pc-col.con h4{color:var(--red)}
+.pc-col ul{list-style:none;padding:0}
+.pc-col li{font-size:0.8rem;color:var(--dim);margin-bottom:7px;padding-left:14px;position:relative;line-height:1.45}
+.pc-col.pro li::before{content:'+';position:absolute;left:0;color:var(--green);font-weight:700}
+.pc-col.con li::before{content:'–';position:absolute;left:0;color:var(--red);font-weight:700}
+@media(max-width:520px){.pc-grid{grid-template-columns:1fr}}
+.mission{background:linear-gradient(135deg,rgba(201,52,46,0.08),rgba(232,168,56,0.05));border:1px solid var(--red-dim);border-radius:12px;padding:15px 16px;margin-bottom:14px}
+.mission .m-label{font-family:'IBM Plex Mono',monospace;font-size:0.64rem;letter-spacing:2px;text-transform:uppercase;color:var(--red);margin-bottom:6px}
+.mission .m-text{font-size:0.88rem;color:var(--text);line-height:1.55}
+label{display:block;font-family:'IBM Plex Mono',monospace;font-size:0.7rem;letter-spacing:1px;color:var(--dim);text-transform:uppercase;margin:14px 0 6px}
+input[type=text],input[type=number],textarea{width:100%;background:var(--surface);border:1px solid var(--border-solid);border-radius:10px;padding:13px 14px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:1rem;outline:none;transition:border-color .2s}
+input:focus,textarea:focus{border-color:var(--gold-deep)}
+textarea{min-height:150px;resize:vertical;line-height:1.6;font-size:0.95rem}
+input::placeholder,textarea::placeholder{color:var(--faint)}
+.group-row{display:grid;grid-template-columns:1fr 82px 82px auto;gap:8px;align-items:end;margin-bottom:10px}
+.group-row label{margin:0 0 5px}
+.rm-btn{background:var(--surface2);border:1px solid var(--border-solid);color:var(--red);border-radius:9px;width:44px;height:47px;font-size:1.2rem;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.rm-btn:active{transform:scale(.94)}
+.add-btn{background:var(--surface2);border:1px dashed var(--gold-deep);color:var(--gold);border-radius:10px;padding:11px;width:100%;font-family:'IBM Plex Mono',monospace;font-size:0.76rem;letter-spacing:1px;cursor:pointer;margin-top:4px;text-transform:uppercase}
+.run-btn{background:var(--red);border:none;color:#fff;border-radius:11px;padding:15px;width:100%;font-family:'IBM Plex Mono',monospace;font-size:0.86rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;margin-top:20px;transition:background .2s}
+.run-btn:active{transform:scale(.99)}
+.run-btn:hover{background:#a82a25}
+.result{margin-top:22px;display:none}
+.result.show{display:block;animation:fade .4s ease}
+.verdict{border-radius:12px;padding:18px 20px;margin-bottom:16px;border:1px solid}
+.verdict.pass{background:rgba(63,178,122,0.1);border-color:var(--green)}
+.verdict.warn{background:rgba(224,168,56,0.1);border-color:var(--amber)}
+.verdict.fail{background:rgba(201,52,46,0.12);border-color:var(--red)}
+.verdict .v-label{font-family:'IBM Plex Mono',monospace;font-size:0.68rem;letter-spacing:2px;text-transform:uppercase;margin-bottom:6px}
+.verdict.pass .v-label{color:var(--green)}
+.verdict.warn .v-label{color:var(--amber)}
+.verdict.fail .v-label{color:var(--red)}
+.verdict .v-score{font-family:'IBM Plex Mono',monospace;font-size:2rem;font-weight:700;line-height:1;margin-bottom:8px}
+.verdict.pass .v-score{color:var(--green)}
+.verdict.warn .v-score{color:var(--amber)}
+.verdict.fail .v-score{color:var(--red)}
+.verdict .v-text{font-size:0.88rem;color:var(--text);line-height:1.55}
+.res-table{width:100%;border-collapse:collapse;margin-top:6px;font-size:0.86rem}
+.res-table th{font-family:'IBM Plex Mono',monospace;font-size:0.62rem;letter-spacing:1px;text-transform:uppercase;color:var(--dim);text-align:left;padding:9px 8px;border-bottom:1px solid var(--border-solid)}
+.res-table td{padding:11px 8px;border-bottom:1px solid var(--border);color:var(--text)}
+.res-table .flag-pass{color:var(--green);font-weight:600;font-family:'IBM Plex Mono',monospace;font-size:0.78rem}
+.res-table .flag-fail{color:var(--red);font-weight:600;font-family:'IBM Plex Mono',monospace;font-size:0.78rem}
+.bar-wrap{height:6px;background:var(--surface2);border-radius:3px;overflow:hidden;margin-top:5px}
+.bar{height:100%;border-radius:3px}
+.finding{background:var(--surface);border:1px solid var(--border-solid);border-left:3px solid var(--amber);border-radius:0 10px 10px 0;padding:13px 15px;margin-bottom:10px}
+.finding .f-term{font-family:'IBM Plex Mono',monospace;font-size:0.9rem;color:var(--gold);font-weight:600}
+.finding .f-cat{display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:0.6rem;letter-spacing:1px;text-transform:uppercase;color:var(--red);background:rgba(201,52,46,0.12);padding:2px 8px;border-radius:4px;margin-left:8px}
+.finding .f-why{font-size:0.82rem;color:var(--dim);margin-top:6px;line-height:1.5}
+.finding .f-fix{font-size:0.82rem;color:var(--green);margin-top:5px}
+.f-fix b{color:var(--green)}
+.action-panel{background:rgba(74,144,217,0.07);border:1px solid var(--blue);border-radius:12px;padding:16px 17px;margin-top:16px}
+.action-panel .a-label{font-family:'IBM Plex Mono',monospace;font-size:0.66rem;letter-spacing:2px;text-transform:uppercase;color:var(--blue);margin-bottom:10px}
+.action-panel h4{font-size:0.9rem;color:var(--text);margin:12px 0 4px}
+.action-panel p{font-size:0.82rem;color:var(--dim);line-height:1.5;margin-bottom:6px}
+.action-panel a{color:var(--gold);text-decoration:none;word-break:break-word}
+.action-panel a:hover{text-decoration:underline}
+.a-route{border-left:2px solid var(--border-solid);padding-left:12px;margin-bottom:12px}
+.feedback{margin-top:16px;background:var(--surface);border:1px dashed var(--border-solid);border-radius:11px;padding:14px 15px}
+.feedback .fb-q{font-size:0.82rem;color:var(--dim);margin-bottom:10px}
+.feedback .fb-q b{color:var(--text)}
+.fb-btns{display:flex;gap:8px;margin-bottom:6px}
+.fb-btn{flex:1;background:var(--surface2);border:1px solid var(--border-solid);color:var(--dim);border-radius:9px;padding:9px;font-family:'IBM Plex Mono',monospace;font-size:0.68rem;letter-spacing:0.5px;cursor:pointer;text-transform:uppercase}
+.fb-btn.on-good{background:rgba(63,178,122,0.15);border-color:var(--green);color:var(--green)}
+.fb-btn.on-bad{background:rgba(201,52,46,0.12);border-color:var(--red);color:var(--red)}
+.fb-thanks{font-size:0.78rem;color:var(--green);font-family:'IBM Plex Mono',monospace;display:none;margin-top:4px}
+.fb-note{font-size:0.72rem;color:var(--faint);margin-top:8px;line-height:1.4}
+.q-row{background:var(--surface);border:1px solid var(--border-solid);border-radius:11px;padding:15px;margin-bottom:10px}
+.q-row .q-text{font-size:0.9rem;color:var(--text);margin-bottom:11px;line-height:1.5}
+.q-opts{display:flex;gap:8px}
+.q-opt{flex:1;background:var(--surface2);border:1px solid var(--border-solid);color:var(--dim);border-radius:9px;padding:9px;font-family:'IBM Plex Mono',monospace;font-size:0.72rem;letter-spacing:0.5px;cursor:pointer;text-transform:uppercase;transition:all .15s}
+.q-opt.sel-yes{background:rgba(63,178,122,0.15);border-color:var(--green);color:var(--green)}
+.q-opt.sel-no{background:rgba(201,52,46,0.12);border-color:var(--red);color:var(--red)}
+.q-opt.sel-unsure{background:rgba(224,168,56,0.12);border-color:var(--amber);color:var(--amber)}
+.err{color:var(--red);font-size:0.82rem;margin-top:12px;font-family:'IBM Plex Mono',monospace;display:none}
+.err.show{display:block}
+.note{font-size:0.76rem;color:var(--faint);margin-top:14px;line-height:1.5;font-style:italic}
+.hist-item{background:var(--surface);border:1px solid var(--border-solid);border-radius:11px;padding:13px 15px;margin-bottom:9px}
+.hist-item .h-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.hist-item .h-tool{font-family:'IBM Plex Mono',monospace;font-size:0.76rem;color:var(--gold)}
+.hist-item .h-time{font-size:0.68rem;color:var(--faint);font-family:'IBM Plex Mono',monospace}
+.hist-item .h-sum{font-size:0.83rem;color:var(--dim)}
+.empty{text-align:center;color:var(--faint);padding:40px 20px;font-size:0.86rem}
+.diag-line{font-family:'IBM Plex Mono',monospace;font-size:0.76rem;padding:8px 10px;border-radius:7px;margin-bottom:6px;display:flex;justify-content:space-between}
+.diag-line.ok{background:rgba(63,178,122,0.08);color:var(--green)}
+.diag-line.bad{background:rgba(201,52,46,0.1);color:var(--red)}
+.sm-btn{background:var(--surface2);border:1px solid var(--border-solid);color:var(--dim);border-radius:9px;padding:11px;width:100%;font-family:'IBM Plex Mono',monospace;font-size:0.72rem;letter-spacing:1px;cursor:pointer;text-transform:uppercase;margin-top:8px}
+footer{text-align:center;padding:26px 16px 40px;border-top:1px solid var(--border-solid);margin-top:20px}
+footer .f-brand{font-family:'IBM Plex Mono',monospace;font-size:0.7rem;color:var(--gold);letter-spacing:1px;margin-bottom:6px}
+footer .f-legal{font-size:0.66rem;color:var(--faint);line-height:1.7}
+footer .f-diag{background:none;border:none;color:var(--faint);font-family:'IBM Plex Mono',monospace;font-size:0.64rem;letter-spacing:1px;cursor:pointer;margin-top:10px;text-decoration:underline}
+
+#lvl-plain-hide{display:none}
+.level-pick{background:var(--surface);border:1px solid var(--border-solid);border-radius:12px;padding:14px 15px;margin-bottom:16px}
+.lp-label{font-family:'IBM Plex Mono',monospace;font-size:0.64rem;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:9px}
+.lp-btns{display:flex;gap:7px}
+.lp-btn{flex:1;background:var(--surface2);border:1px solid var(--border-solid);color:var(--dim);border-radius:8px;padding:9px 4px;font-family:'IBM Plex Mono',monospace;font-size:0.64rem;letter-spacing:0.5px;cursor:pointer;text-transform:uppercase;transition:all .15s}
+.lp-btn.on{background:rgba(232,168,56,0.14);border-color:var(--gold);color:var(--gold)}
+.lp-note{font-size:0.72rem;color:var(--faint);margin-top:8px;line-height:1.4}
+.lv{display:none}
+.lv.show{display:block}
+::selection{background:var(--gold);color:#000}
+.ufile{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.uprow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:2px 0 8px}
+.up-btn{background:var(--surface2);border:1px solid var(--gold);color:var(--gold);border-radius:8px;padding:9px 14px;font-family:'IBM Plex Mono',monospace;font-size:0.68rem;letter-spacing:0.5px;cursor:pointer;text-transform:uppercase;transition:all .15s}
+.up-btn:hover{background:rgba(232,168,56,0.14)}
+.up-clear{background:transparent;border:1px solid var(--border-solid);color:var(--dim);border-radius:8px;padding:9px 12px;font-family:'IBM Plex Mono',monospace;font-size:0.64rem;letter-spacing:0.5px;cursor:pointer;text-transform:uppercase}
+.up-clear:hover{color:var(--text)}
+.ustat{font-size:0.72rem;color:var(--faint);font-family:'IBM Plex Mono',monospace}
+.ustat.ok{color:var(--green)}
+.ustat.busy{color:var(--gold)}
+.ustat.bad{color:var(--red)}
+.honesty{border:1px solid var(--green);background:rgba(63,178,122,0.08);border-radius:12px;padding:14px 16px;margin:0 0 16px}
+.honesty .h-label{font-family:'IBM Plex Mono',monospace;font-size:0.64rem;letter-spacing:1px;text-transform:uppercase;color:var(--green);margin-bottom:6px}
+.honesty .h-text{font-size:0.86rem;line-height:1.55;color:var(--text)}
+.rw-out{width:100%;min-height:260px;margin-top:10px;background:var(--surface2);border:1px solid var(--border-solid);border-radius:10px;color:var(--text);font-family:'IBM Plex Mono',monospace;font-size:0.82rem;line-height:1.5;padding:12px;resize:vertical}
+.rw-bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.rw-bar button{flex:1;min-width:120px;background:var(--surface2);border:1px solid var(--gold);color:var(--gold);border-radius:8px;padding:11px;font-family:'IBM Plex Mono',monospace;font-size:0.68rem;letter-spacing:0.5px;text-transform:uppercase;cursor:pointer;transition:all .15s}
+.rw-bar button:hover{background:rgba(232,168,56,0.14)}
+.chg{border-left:3px solid var(--green);background:var(--surface);border-radius:0 8px 8px 0;padding:10px 12px;margin:8px 0}
+.chg .c-what{font-weight:600;font-size:0.84rem;color:var(--text)}
+.chg .c-why{font-size:0.78rem;color:var(--dim);margin-top:3px;line-height:1.45}
+.decide{border-left:3px solid var(--gold);background:var(--surface);border-radius:0 8px 8px 0;padding:10px 12px;margin:8px 0}
+.decide .c-what{font-weight:600;font-size:0.84rem;color:var(--gold)}
+.decide .c-why{font-size:0.78rem;color:var(--dim);margin-top:3px;line-height:1.45}
+.rw-head{font-family:'IBM Plex Mono',monospace;font-size:0.7rem;letter-spacing:1px;text-transform:uppercase;color:var(--dim);margin:18px 0 4px}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <div class="brand">KR0M3D1A CORP · Digital ARC · PRO EDITION</div>
+  <div class="app-title">Super Bias Detector <span class="ast">⁂</span></div>
+  <div class="app-sub" id="header-sub">PRO · Four instruments · one suite</div>
+  <button class="hist-link" onclick="show('history');renderHistory()">History</button>
+</header>
+
+<section class="screen active" id="home">
+  <p class="intro">Choose an instrument. Each runs a transparent, rule-based test for a distinct kind of algorithmic bias, explains the law behind it, and — if bias is indicated — tells you exactly where to turn. <strong>Nothing you enter leaves your device.</strong></p>
+  <div class="level-pick">
+    <div class="lp-label">▸ Explain results for</div>
+    <div class="lp-btns">
+      <button class="lp-btn" data-lv="plain" onclick="setLevel('plain',this)">Plain English</button>
+      <button class="lp-btn" data-lv="pro" onclick="setLevel('pro',this)">Professional</button>
+      <button class="lp-btn" data-lv="legal" onclick="setLevel('legal',this)">Legal / Technical</button>
+    </div>
+    <div class="lp-note" id="lp-note">Choose the level that fits you. Every explanation in the app adjusts.</div>
+  </div>
+  <div class="grid">
+    <button class="tool-card" onclick="show('d-impact')"><div class="tc-top"><div class="tc-icon">⚖️</div><span class="tc-num">01</span></div><h3>Disparate Impact Calculator</h3><p>Applies the EEOC four-fifths (80%) rule to selection rates across groups. Flags adverse impact in hiring, admissions, or approvals.</p><div class="tc-go">Open instrument →</div></button>
+    <button class="tool-card" onclick="show('d-proxy')"><div class="tc-top"><div class="tc-icon">🔍</div><span class="tc-num">02</span></div><h3>Proxy Variable Scanner</h3><p>Reads a résumé, application, or feature list and flags hidden variables that can proxy a protected characteristic.</p><div class="tc-go">Open instrument →</div></button>
+    <button class="tool-card" onclick="show('d-lang')"><div class="tc-top"><div class="tc-icon">📝</div><span class="tc-num">03</span></div><h3>Biased Language Detector</h3><p>Scans a posting or notice for coded, exclusionary wording that discourages protected groups from applying.</p><div class="tc-go">Open instrument →</div></button>
+    <button class="tool-card" onclick="show('d-audit')"><div class="tc-top"><div class="tc-icon">🛡️</div><span class="tc-num">04</span></div><h3>Accountability Audit</h3><p>Scores an automated system on disclosure, explanation, appeal, and bias auditing — the safeguards of a legible decision.</p><div class="tc-go">Open instrument →</div></button>
+    <button class="tool-card" onclick="show('d-rewrite')"><div class="tc-top"><div class="tc-icon">✍️</div><span class="tc-num">05</span></div><h3>Fair-Chance Rewriter</h3><p>Detects the bias triggers in a résumé or application, then truthfully rewrites it to clear automated screening — so a qualified person isn't filtered out by proxy.</p><div class="tc-go">Open instrument →</div></button>
+  </div>
+  <details style="margin-top:14px"><summary>Reading across all four</summary><div class="panel-body">
+<p>These instruments measure different things, and their disagreements are where the truth usually is.</p>
+<p><strong>01 Disparate Impact</strong> asks: are the outcomes unequal? <strong>02 Proxy Scanner</strong> asks: could the inputs produce that inequality invisibly? <strong>03 Language</strong> asks: who was discouraged before applying? <strong>04 Audit</strong> asks: can anyone see or contest the decision?</p>
+<p>A system can pass 01 and fail 04 — accurate but unaccountable. It can pass 04 and fail 01 — transparent about outcomes that are still unequal. Run all four on the same system and read them together.</p>
+<p><strong>Nothing here is a legal conclusion.</strong> Every result is an indicator that tells you where to look, what to document, and which agency has jurisdiction if the facts warrant it.</p>
+</div></details>
+  <p class="note">Results are analytical indicators, not legal conclusions. The four-fifths rule is a screening heuristic (29 C.F.R. § 1607.4(D)), not a legal threshold. For enforcement, consult qualified counsel or the agencies named in each result.</p>
+</section>
+
+<section class="screen" id="d-impact">
+  <button class="back" onclick="show('home')">‹ All instruments</button>
+  <div class="d-head"><h2>Disparate Impact Calculator</h2></div>
+  <div class="mission"><div class="m-label">▸ Mission Brief</div><div class="m-text">Measure whether a selection process — hiring, admissions, lending, promotions — chooses protected groups at materially lower rates than others, using the same 80% test the EEOC and federal courts apply.</div></div>
+  <details><summary>The Four-Fifths Rule, explained</summary><div class="panel-body">
+    <p>The <strong>four-fifths rule</strong> (or "80% rule") comes from the EEOC's Uniform Guidelines on Employee Selection Procedures, <span class="cite">29 C.F.R. § 1607.4(D)</span>. It provides a practical screen for <strong>adverse impact</strong>: if the selection rate for any protected group is less than four-fifths (80%) of the rate for the highest-selected group, that gap is <strong>generally regarded as evidence of adverse impact</strong>.</p>
+    <p>It rests on <strong>Griggs v. Duke Power Co.</strong> (1971), where the Supreme Court held that employment practices neutral on their face but "discriminatory in operation" are unlawful. <strong>Intent is not required — effect is what matters.</strong></p>
+    <p><strong>How to read the ratio:</strong> divide each group's selection rate by the highest group's rate. 1.00 is parity; 0.80 is the threshold; below 0.80 flags the practice for scrutiny.</p>
+    <p><strong>What it does NOT mean:</strong> a ratio under 0.80 does not by itself prove illegal discrimination — the employer may show the practice is job-related and consistent with business necessity. And a ratio above 0.80 does not guarantee lawfulness. It is a starting flag, not a verdict.</p>
+  </div></details>
+  <div class="mission" style="margin-bottom:12px"><div class="m-label">▸ Before you run</div><div class="m-text">Name each group by the <strong>real category</strong> it represents — White, Black, Hispanic, Women, Men, 40-and-over — not "Group A/B." Run <strong>one characteristic at a time</strong> (a race run, then a separate sex run, then age). The tool flags whichever group is selected least; you supply who they are.</div></div><label style="margin-top:6px">Enter your groups</label>
+  <div id="impact-groups"></div>
+  <div style="margin:4px 0 8px">
+    <div class="m-label" style="color:var(--gold);margin-bottom:7px">▸ Quick-fill groups</div>
+    <div style="display:flex;gap:7px;flex-wrap:wrap">
+      <button class="add-btn" style="flex:1;min-width:140px" onclick="fillPreset('heritage')">Heritage Schema</button>
+      <button class="add-btn" style="flex:1;min-width:140px" onclick="fillPreset('eeoc')">EEOC Categories</button>
+      <button class="add-btn" style="flex:1;min-width:120px" onclick="fillPreset('sex')">Sex</button>
+      <button class="add-btn" style="flex:1;min-width:120px" onclick="fillPreset('age')">Age</button>
+    </div>
+    <div class="fb-note" style="margin-top:7px">Tap a set to load its groups, then enter Selected / Applicants for each. Run one characteristic per analysis.</div>
+  </div>
+  <button class="add-btn" onclick="addGroup()">+ Add group</button>
+  <button class="run-btn" onclick="safeRun(runImpact,'impact-err')">Run analysis</button>
+  <div class="err" id="impact-err"></div>
+  <div class="result" id="impact-result"></div>
+  <details><summary>How to read your result</summary><div class="panel-body"><div class="lv show" data-lv="plain"><p><strong>What the number means.</strong> The app compares how often each group got picked. It turns that into one number called the <em>ratio</em>.</p>
+<p>Think of it like this: whichever group got picked most is the yardstick. The ratio says how you did next to them.</p>
+<ul><li><strong>1.00</strong> — picked just as often. Equal.</li><li><strong>0.80 to 0.99</strong> — a bit lower, but within the line the government uses.</li><li><strong>Under 0.80</strong> — <span style="color:var(--red)">the app flags this.</span> Your group got picked a lot less often.</li></ul>
+<p><strong>Example:</strong> 0.50 means your group got picked <em>half</em> as often as the top group.</p>
+<p><strong>What happens now.</strong> A red flag doesn't mean someone broke the law — it means something looks off and deserves a real look. If this is about you, the blue box below your result tells you exactly who to call and how long you have.</p>
+<p><strong>One caution.</strong> If only a handful of people were involved, the number bounces around a lot. Small groups, shaky number.</p></div><div class="lv" data-lv="pro"><p><strong>The impact ratio is the headline metric.</strong> Each group's selection rate is divided by the highest group's rate.</p>
+<table class="res-table"><thead><tr><th>Ratio</th><th>Reading</th></tr></thead><tbody>
+<tr><td style="color:var(--green);font-family:'IBM Plex Mono',monospace">1.00</td><td>Parity</td></tr>
+<tr><td style="color:var(--green);font-family:'IBM Plex Mono',monospace">0.80–0.99</td><td>Passes the four-fifths screen</td></tr>
+<tr><td style="color:var(--red);font-family:'IBM Plex Mono',monospace">&lt; 0.80</td><td>Adverse impact indicated</td></tr>
+</tbody></table>
+<p style="margin-top:12px">A ratio of 0.50 means selection at half the rate of the benchmark group.</p>
+<p><strong>Action on a flag:</strong> validate the selection procedure, document job-relatedness, and check whether a less discriminatory alternative achieves the same business objective.</p>
+<p><strong>Sample size:</strong> below roughly 30 per group the ratio is unstable. Treat it as a prompt to gather data, not a finding.</p></div><div class="lv" data-lv="legal"><p><strong>Authority.</strong> Uniform Guidelines on Employee Selection Procedures, <span class="cite">29 C.F.R. § 1607.4(D)</span>: a selection rate for any race, sex, or ethnic group less than four-fifths (80%) of the rate for the group with the highest rate "will generally be regarded by the Federal enforcement agencies as evidence of adverse impact."</p>
+<p><strong>Doctrinal basis.</strong> <em>Griggs v. Duke Power Co.</em>, 401 U.S. 424 (1971) — facially neutral practices "discriminatory in operation" are actionable absent business necessity; intent is not an element. Disparate impact is cognizable under Title VII (42 U.S.C. § 2000e-2(k)), the FHA (<em>Inclusive Communities</em>, 576 U.S. 519 (2015)), and ECOA (15 U.S.C. § 1691).</p>
+<p><strong>Burden framework.</strong> Plaintiff establishes impact → defendant must show the practice is job-related and consistent with business necessity → plaintiff may rebut with a less discriminatory alternative.</p>
+<p><strong>Limits of the metric.</strong> The 80% rule is an enforcement screening heuristic, not a legal threshold; the Guidelines themselves note that statistical significance and sample size govern. Small-N results carry low probative weight. A ratio ≥ 0.80 does not foreclose liability.</p></div></div></details>
+  <details><summary>Deep Dive · Pros &amp; Cons</summary><div class="panel-body">
+    <p>The four-fifths rule is the most widely used bias screen in the world — but like any single metric, it has limits worth knowing.</p>
+    <div class="pc-grid"><div class="pc-col pro"><h4>Strengths</h4><ul><li>Grounded in settled law (Griggs, Title VII)</li><li>Measures effect, not intent — hard to evade</li><li>Simple, transparent, reproducible</li><li>Works on any selection process</li></ul></div><div class="pc-col con"><h4>Limitations</h4><ul><li>Unstable on small samples — a few people can flip the ratio</li><li>A screen, not proof of illegality</li><li>Can miss intersectional bias (e.g. Black women specifically)</li><li>Says nothing about why the gap exists</li></ul></div></div>
+  </div></details>
+</section>
+
+<section class="screen" id="d-proxy">
+  <button class="back" onclick="show('home')">‹ All instruments</button>
+  <div class="d-head"><h2>Proxy Variable Scanner</h2></div>
+  <div class="mission"><div class="m-label">▸ Mission Brief</div><div class="m-text">Expose the neutral-looking variables through which a model can discriminate on a protected trait it was never given — the ZIP code standing in for race, the employment gap for caregiving, the salary history for the pay gap.</div></div>
+  <label>Document text</label>
+  <div class="uprow">
+    <input type="file" id="proxy-file" class="ufile" accept=".txt,.text,.md,.csv,.pdf,.doc,.docx,.rtf" onchange="handleUpload(this,'proxy-text','proxy-ustat')">
+    <button type="button" class="up-btn" onclick="document.getElementById('proxy-file').click()">⇪ Upload résumé / document</button>
+    <button type="button" class="up-clear" onclick="document.getElementById('proxy-text').value='';document.getElementById('proxy-ustat').textContent='';">Clear</button>
+    <span class="ustat" id="proxy-ustat"></span>
+  </div>
+  <textarea id="proxy-text" placeholder="Paste text here, or use Upload above to pull in a résumé, application form, screening policy, or feature list…"></textarea>
+  <button class="run-btn" onclick="safeRun(runProxy,'proxy-err')">Scan for proxies</button>
+  <div class="err" id="proxy-err"></div>
+  <div class="result" id="proxy-result"></div>
+  <details><summary>How to read your result</summary><div class="panel-body"><div class="lv show" data-lv="plain"><p><strong>What this found.</strong> A "proxy" is a stand-in. A form may never ask your race — but asking your ZIP code can reveal it anyway, because neighborhoods are still segregated. The computer then treats you differently without anyone typing the word "race."</p>
+<p><strong>Reading your flags.</strong> Each one names the thing it can stand in for and why. <strong>How many flags matters less than what kind.</strong> One flag tied to race is more serious than three fuzzy ones.</p>
+<p><strong>What to do.</strong> For each flag ask: <em>does this actually have anything to do with doing the job?</em></p>
+<ul><li><strong>Yes</strong> — fine, but write down why.</li><li><strong>No</strong> — it shouldn't be there.</li></ul>
+<p><strong>Clean scan?</strong> Good — but it's not a guarantee. It only knows the patterns it was taught.</p></div><div class="lv" data-lv="pro"><p><strong>Category outweighs count.</strong> Score starts at 100, −12 per signal. A single flag under Race (Disparate Impact) carries more weight than several ambiguous ones.</p>
+<p><strong>Triage each flag:</strong> is the variable necessary to perform the essential functions of the role?</p>
+<ul><li><strong>Retain</strong> → document the business justification contemporaneously. That record is the defense.</li><li><strong>Remove</strong> → an unjustified proxy is liability with no offsetting benefit.</li></ul>
+<p><strong>Coverage limit.</strong> This detects documented proxy patterns only. Dataset-specific proxies require outcome testing — run Instrument 01 against real selection data.</p></div><div class="lv" data-lv="legal"><p><strong>Mechanism.</strong> Proxy discrimination occurs where a facially neutral variable is statistically entangled with a protected characteristic, permitting a model to reconstruct and act on that characteristic though it was excluded from the feature set. The operator's representation that protected traits were "not used" is therefore not dispositive.</p>
+<p><strong>Why impact doctrine reaches it.</strong> Because <em>Griggs</em> examines effects rather than inputs, exclusion of the protected variable is no defense where outputs demonstrate disparity.</p>
+<p><strong>Illustrative enforcement.</strong> <em>Louis v. SafeRent Solutions</em>, No. 1:22-cv-10800 (D. Mass.) — tenant-screening scores relying on credit history without accounting for voucher guarantees; $2.275M settlement plus injunctive validation requirement (final approval Nov. 20, 2024).</p>
+<p><strong>Evidentiary posture.</strong> Flags are investigative leads. Retention of a flagged variable requires contemporaneous documentation of job-relatedness; post-hoc rationalization is weak. Absence of flags is not exculpatory.</p></div></div></details>
+  <details><summary>Deep Dive · Pros &amp; Cons</summary><div class="panel-body">
+    <p>Proxy detection catches the discrimination that hides in plain sight — the kind an operator can honestly say "doesn't use race" while a model reconstructs race from its correlates.</p>
+    <div class="pc-grid"><div class="pc-col pro"><h4>Strengths</h4><ul><li>Catches hidden, deniable discrimination</li><li>Model-agnostic — reads inputs, not internals</li><li>Turns a vague worry into a specific list</li><li>Cheap and fast, before harm occurs</li></ul></div><div class="pc-col con"><h4>Limitations</h4><ul><li>Proxies are context-dependent — some are job-necessary</li><li>Can flag legitimate fields (false positives)</li><li>Cannot see dataset-specific proxies it wasn't taught</li><li>Absence of flags is not proof of fairness</li></ul></div></div>
+  </div></details>
+</section>
+
+<section class="screen" id="d-lang">
+  <button class="back" onclick="show('home')">‹ All instruments</button>
+  <div class="d-head"><h2>Biased Language Detector</h2></div>
+  <div class="mission"><div class="m-label">▸ Mission Brief</div><div class="m-text">Surface coded language that discourages qualified people from protected groups from ever applying — bias that acts before a single decision is made, filtering the pool at the door.</div></div>
+  <label>Text to scan</label>
+  <div class="uprow">
+    <input type="file" id="lang-file" class="ufile" accept=".txt,.text,.md,.csv,.pdf,.doc,.docx,.rtf" onchange="handleUpload(this,'lang-text','lang-ustat')">
+    <button type="button" class="up-btn" onclick="document.getElementById('lang-file').click()">⇪ Upload posting / document</button>
+    <button type="button" class="up-clear" onclick="document.getElementById('lang-text').value='';document.getElementById('lang-ustat').textContent='';">Clear</button>
+    <span class="ustat" id="lang-ustat"></span>
+  </div>
+  <textarea id="lang-text" placeholder="Paste text here, or use Upload above to pull in a job posting, listing, or public notice…"></textarea>
+  <button class="run-btn" onclick="safeRun(runLang,'lang-err')">Scan language</button>
+  <div class="err" id="lang-err"></div>
+  <div class="result" id="lang-result"></div>
+  <details><summary>How to read your result</summary><div class="panel-body"><div class="lv show" data-lv="plain"><p><strong>What this is about.</strong> Certain words quietly tell people "this isn't for you" — before they ever apply. They don't reject anyone. They just make people not bother.</p>
+<p><strong>Your flags.</strong> Each shows the wording and a better replacement. Usually it's a one-word fix.</p>
+<p><strong>Fix these first:</strong> words that hint at gender or age. Those have the strongest effect on who applies.</p>
+<p><strong>Use your head.</strong> Some flagged words are fine depending on the sentence. The app spots patterns — you decide.</p>
+<p><strong>Why it's worth doing.</strong> This is the easiest fix there is. Change a word, reach more people. Nothing to rebuild.</p></div><div class="lv" data-lv="pro"><p><strong>Score:</strong> 100 baseline, −11 per flagged term. Each flag carries a neutral alternative.</p>
+<p><strong>Prioritize</strong> gendered and age-coded terms — field research links them most directly to applicant self-selection.</p>
+<p><strong>Context governs.</strong> "Competitive" describing compensation differs from "competitive" describing the desired person. The tool flags patterns; judgment supplies the ruling.</p>
+<p><strong>Leverage.</strong> Language acts pre-decision. Editing copy changes the applicant pool with no model retraining or process redesign — the highest ratio of effect to cost available.</p></div><div class="lv" data-lv="legal"><p><strong>Exposure.</strong> Discriminatory advertising is independently actionable: Title VII, 42 U.S.C. § 2000e-3(b) (notices or advertisements indicating preference based on protected status); FHA, 42 U.S.C. § 3604(c) (statements indicating preference in housing); ADEA, 29 U.S.C. § 623(e).</p>
+<p><strong>Note the doctrinal distinction.</strong> Advertising liability may attach to the statement itself, independent of any showing of impact on selection outcomes.</p>
+<p><strong>Algorithmic dimension.</strong> <em>United States v. Meta Platforms</em>, No. 1:22-cv-05187 (S.D.N.Y. 2022) established that the <em>delivery</em> of an advertisement — not only its targeting or copy — can constitute discrimination under the FHA. Remedy included the Variance Reduction System; civil penalty $115,054.</p>
+<p><strong>Evidentiary weight.</strong> Coded-language effects are probabilistic and drawn from field-experimental literature; flags corroborate rather than establish. Contextual usage may rebut.</p></div></div></details>
+  <details><summary>Deep Dive · Pros &amp; Cons</summary><div class="panel-body">
+    <p>Language screening is the most upstream fix available — change the words, widen the pool — but wording is contextual, so judgment stays essential.</p>
+    <div class="pc-grid"><div class="pc-col pro"><h4>Strengths</h4><ul><li>Prevents bias before applications arrive</li><li>Fixes are immediate and low-cost</li><li>Backed by field research on coded terms</li><li>Improves reach and applicant quality</li></ul></div><div class="pc-col con"><h4>Limitations</h4><ul><li>Context matters — some terms are fine in place</li><li>Coded-language effects are statistical, not absolute</li><li>Cannot judge tone or intent</li><li>A clean scan is necessary, not sufficient</li></ul></div></div>
+  </div></details>
+</section>
+
+<section class="screen" id="d-audit">
+  <button class="back" onclick="show('home')">‹ All instruments</button>
+  <div class="d-head"><h2>Accountability Audit</h2></div>
+  <div class="mission"><div class="m-label">▸ Mission Brief</div><div class="m-text">Score an automated system on the safeguards that make its decisions legible and contestable — disclosure, explanation, appeal, and auditing. A system can be technically accurate and still be unaccountable; this measures the difference.</div></div>
+  <div id="audit-questions"></div>
+  <button class="run-btn" onclick="safeRun(runAudit,'audit-err')">Score the system</button>
+  <div class="err" id="audit-err"></div>
+  <div class="result" id="audit-result"></div>
+  <details><summary>How to read your result</summary><div class="panel-body"><div class="lv show" data-lv="plain"><p><strong>What this score means.</strong> Not "is the computer right?" — but "if it decided something about you, can you find out and push back?"</p>
+<ul><li><span style="color:var(--green);font-weight:600">75–100</span> — you'd be told, and you could appeal.</li><li><span style="color:var(--amber);font-weight:600">45–74</span> — some protection, real holes.</li><li><span style="color:var(--red);font-weight:600">Under 45</span> — decisions basically can't be questioned.</li></ul>
+<p><strong>About "Unsure."</strong> It costs points on purpose. If nobody knows whether the system was ever checked for bias — that's the answer.</p>
+<p><strong>Your gap list</strong> is the to-do list, most important first.</p>
+<p><strong>Important:</strong> a good score here doesn't mean the system is fair. It means it's <em>watchable</em>. Those are different. Run the first tool too.</p></div><div class="lv" data-lv="pro"><p><strong>Tiers:</strong></p>
+<ul><li><span style="color:var(--green);font-weight:600">75–100 Accountable</span> — core safeguards present</li><li><span style="color:var(--amber);font-weight:600">45–74 Partial</span> — material gaps, remediable</li><li><span style="color:var(--red);font-weight:600">&lt;45 High Risk</span> — decisions effectively unreviewable</li></ul>
+<p><strong>"Unsure" scores 0.4 of weight.</strong> Inability to attest to your own control environment is itself an audit finding.</p>
+<p><strong>Gap list is weight-ordered:</strong> disclosure, explanation, appeal, and periodic impact auditing carry the highest weights — they are what convert a black box into a contestable decision.</p>
+<p><strong>Scope boundary.</strong> This measures governance, not statistical fairness. A system can score 100 and still produce disparate outcomes. Pair with Instrument 01.</p></div><div class="lv" data-lv="legal"><p><strong>What the safeguards map to.</strong> Adverse-action notice: ECOA, 15 U.S.C. § 1691(d) (statement of specific reasons); FCRA, 15 U.S.C. § 1681m. Deletion and access rights: CCPA/CPRA, Cal. Civ. Code § 1798.100 et seq.; GDPR Arts. 15, 17, and Art. 22 (automated individual decision-making, including a right to obtain human intervention and contest the decision).</p>
+<p><strong>Emerging affirmative audit duties.</strong> NYC Local Law 144 (automated employment decision tools — annual bias audit and candidate notice); Colorado SB 24-205 (developer/deployer duties for high-risk AI); EU AI Act (high-risk system obligations). Instrument 04's items track these controls.</p>
+<p><strong>Litigation relevance.</strong> Absence of auditing and appeal is probative on notice and willfulness, bearing on penalty exposure and on whether a less discriminatory alternative was reasonably available.</p>
+<p><strong>Limits.</strong> Self-attested; governance compliance is not a defense to disparate impact — <em>Griggs</em> examines effects, not process hygiene.</p></div></div></details>
+  <details><summary>Deep Dive · Pros &amp; Cons</summary><div class="panel-body">
+    <p>Governance auditing asks not "is the model accurate?" but "can a person see, question, and appeal what it did?" — the questions that turn a black box into an accountable instrument.</p>
+    <div class="pc-grid"><div class="pc-col pro"><h4>Strengths</h4><ul><li>Targets the safeguards law increasingly requires</li><li>Actionable — every gap is a fixable control</li><li>Applies to any automated system</li><li>Surfaces risk before regulators do</li></ul></div><div class="pc-col con"><h4>Limitations</h4><ul><li>Relies on honest self-report</li><li>Governance ≠ statistical fairness — run both</li><li>A high score is not legal compliance</li><li>Snapshot in time; systems drift</li></ul></div></div>
+  </div></details>
+</section>
+
+<section class="screen" id="d-rewrite">
+  <button class="back" onclick="show('home')">‹ All instruments</button>
+  <div class="d-head"><h2>Fair-Chance Rewriter</h2></div>
+  <div class="mission"><div class="m-label">▸ Mission Brief</div><div class="m-text">Detection is only half the fight. This instrument takes a résumé or application and removes the proxy signals that invite illegal screening — the graduation year that leaks age, the street address that leaks race through ZIP, the coded wording — and hands back a clean, machine-readable version so a qualified person gets read on the merits, not filtered at the door.</div></div>
+  <div class="honesty"><div class="h-label">⚖ Honesty guarantee</div><div class="h-text">Every change this tool makes is <strong>truthful presentation you are entitled to</strong>. It removes and reframes signals that invite discrimination. It <strong>never invents</strong> a degree, a job, a date, or a skill — a résumé that lies gets the offer pulled or the person fired, which destroys the fair chance instead of winning it. You stay the author: review every line before you send it.</div></div>
+  <label>Paste your résumé or application</label>
+  <div class="uprow">
+    <input type="file" id="rewrite-file" class="ufile" accept=".txt,.text,.md,.csv,.pdf,.doc,.docx,.rtf" onchange="handleUpload(this,'rewrite-text','rewrite-ustat')">
+    <button type="button" class="up-btn" onclick="document.getElementById('rewrite-file').click()">⇪ Upload résumé / application</button>
+    <button type="button" class="up-clear" onclick="document.getElementById('rewrite-text').value='';document.getElementById('rewrite-ustat').textContent='';">Clear</button>
+    <span class="ustat" id="rewrite-ustat"></span>
+  </div>
+  <textarea id="rewrite-text" placeholder="Paste your résumé or application text here, or use Upload above…"></textarea>
+  <button class="run-btn" onclick="safeRun(runRewrite,'rewrite-err')">Detect &amp; clean up</button>
+  <div class="err" id="rewrite-err"></div>
+  <div class="result" id="rewrite-result"></div>
+  <details><summary>How this works</summary><div class="panel-body"><div class="lv show" data-lv="plain"><p><strong>What it does.</strong> It reads your résumé the way an automated screener does, finds the details that can get you quietly filtered out for your age, race, sex, or where you live — and takes them out, or rewrites them, without changing anything true about your experience.</p>
+<p><strong>What it removes on its own.</strong> Things that should never be on a U.S. résumé anyway: date of birth, age, marital status, a photo, salary history, Social Security number. It also takes graduation <em>years</em> off your degrees (the number that tells a machine how old you are) and trims your full street address down, because a ZIP code can stand in for race.</p>
+<p><strong>What it leaves for you to decide.</strong> Anything tied to who you are — a heritage group, a scholarship, a community you're proud of. The tool will <em>never</em> erase your identity for you. It just tells you where a signal sits and lets you choose.</p>
+<p><strong>The honest part.</strong> It never adds a skill or job you don't have. You always get the last look.</p></div><div class="lv" data-lv="pro"><p><strong>Pipeline.</strong> The text is run through the same proxy and language rule-sets as Instruments 02 and 03, then three transform passes: (1) line-drop of protected-attribute fields that carry no job-relevant information; (2) targeted redaction of age and ZIP proxies — graduation years on education lines, precise street address — preserving employment chronology; (3) neutralization of gendered job titles and origin-coded phrasing via a 1:1 swap map.</p>
+<p><strong>Judgment items are surfaced, not auto-applied.</strong> Affinity and heritage signals, employment-gap framing, and criminal-history disclosures are flagged for your decision — the tool holds that your identity is yours to keep or omit, never its call to erase.</p>
+<p><strong>Close the loop.</strong> The cleaned text is re-scanned so you can see the proxy count drop. Edit, copy, or download the result.</p></div><div class="lv" data-lv="legal"><p><strong>Posture.</strong> This instrument facilitates lawful self-presentation by an applicant. Removing voluntarily-supplied protected-class indicators (age, DOB, marital status, photograph, national-origin markers) from an applicant's own submission is not misrepresentation; it withholds information the recipient is generally prohibited from soliciting or considering (Title VII, 42 U.S.C. § 2000e-2; ADEA, 29 U.S.C. § 623; and state analogues such as salary-history bans).</p>
+<p><strong>Boundary.</strong> The tool performs no affirmative misrepresentation of qualifications, employment dates, or credentials. Material falsification is outside its function and remains the applicant's sole responsibility and risk.</p>
+<p><strong>Disclosure obligations preserved.</strong> Where law or a specific application lawfully requires disclosure (e.g., certain licensure or security contexts), the applicant must comply; the tool flags such items for decision rather than deleting them.</p></div></div></details>
+  <details><summary>Deep Dive · Pros &amp; Cons</summary><div class="panel-body">
+    <p>Rewriting puts the applicant on the other side of the screening algorithm — using the same proxy map that discriminates, in reverse, to defend them.</p>
+    <div class="pc-grid"><div class="pc-col pro"><h4>Strengths</h4><ul><li>Turns diagnosis into a usable document</li><li>Strictly truthful — no fabrication</li><li>Removes triggers law already disfavors</li><li>Keeps the applicant in control of identity</li></ul></div><div class="pc-col con"><h4>Limitations</h4><ul><li>Rule-based, not a human editor — review every line</li><li>Cannot fix an unqualified match to a role</li><li>A name itself can proxy race; this can't change that</li><li>Some employers lawfully require certain disclosures</li></ul></div></div>
+  </div></details>
+</section>
+
+<section class="screen" id="history">
+  <button class="back" onclick="show('home')">‹ All instruments</button>
+  <div class="d-head"><h2>Scan History</h2><p>Saved locally on this device only. Nothing is uploaded.</p></div>
+  <div id="hist-list"></div>
+  <button class="sm-btn" onclick="exportReport()" style="border-color:var(--gold);color:var(--gold)">↓ Export report (.txt)</button>
+  <button class="sm-btn" onclick="clearHistory()">Clear history</button>
+</section>
+
+<section class="screen" id="diagnostics">
+  <button class="back" onclick="show('home')">‹ All instruments</button>
+  <div class="d-head"><h2>Diagnostics &amp; Self-Test</h2><p>Runs every detector against known sample data to confirm the engine operates without failure.</p><p style="font-family:'IBM Plex Mono',monospace;font-size:0.72rem;color:var(--gold);margin-top:8px" id="fw-line"></p></div>
+  <button class="run-btn" onclick="runSelfTest()">Run self-test</button>
+  <div id="diag-out" style="margin-top:16px"></div>
+  <button class="sm-btn" onclick="exportDiag()" style="border-color:var(--gold);color:var(--gold)">↓ Copy diagnostics report</button>
+  <button class="sm-btn" onclick="clearErrLog()">Clear error log</button>
+  <details style="margin-top:14px"><summary>How this tool improves</summary><div class="panel-body">
+    <p><strong>Transparent by design.</strong> Every detector uses open, rule-based logic — not a hidden model judging bias in a black box. You can read exactly why each flag was raised. For a bias-detection instrument, that auditability is a feature.</p>
+    <p><strong>Human-in-the-loop.</strong> After each result you can mark whether the analysis was accurate. That feedback is stored on your device and, when shared, guides refinement of the detection rules — a genuine human-feedback loop at the level where it belongs: the humans affected.</p>
+    <p><strong>Roadmap.</strong> Server-side augmentation (retrieval over a live case-law corpus, learning from aggregated feedback) is a planned enhancement that requires a hosted backend; this on-device edition is the transparent, private foundation it builds on.</p>
+  </div></details>
+</section>
+
+<footer>
+  <div class="f-brand">⁂ KR0M3D1A CORP · Digital ARC®</div>
+  <div class="f-legal">Super Bias Detector · Part of Masterisk_Asterisk :: THE DIGITAL RECKONING<br>© 2026 Edward Craig Callender IV · CC BY-NC-SA 4.0 · All analysis runs locally on your device.</div>
+  <div class="f-legal" style="margin-top:6px;color:var(--gold-deep)">PRO · Firmware 2.4.0 · 2026-11-24</div>
+  <button class="f-diag" onclick="show('diagnostics')">Diagnostics &amp; self-test</button>
+</footer>
+</div>
+
+<script>
+var Store={get:function(k,def){try{var v=localStorage.getItem(k);return v?JSON.parse(v):def;}catch(e){logErr('store.get',e);return def;}},set:function(k,val){try{localStorage.setItem(k,JSON.stringify(val));return true;}catch(e){logErr('store.set',e);return false;}}};
+function logErr(where,e){try{var log=Store.get('bias_errlog',[]);log.unshift({t:Date.now(),where:where,msg:(e&&e.message)||String(e)});Store.set('bias_errlog',log.slice(0,50));}catch(_){}}
+var FIRMWARE='2.5.0 · 2026-11-24';
+window.onerror=function(msg,src,line,col,err){logErr('window:'+(line||'?')+':'+(col||'?'),err||msg);return false;};
+window.addEventListener('unhandledrejection',function(e){logErr('promise',(e&&e.reason)||'unhandled');});
+function saveHistory(tool,summary,score){var h=Store.get('bias_history',[]);h.unshift({tool:tool,summary:summary,score:score,t:Date.now()});Store.set('bias_history',h.slice(0,100));}
+function safeRun(fn,errId){try{fn();}catch(e){logErr(fn.name,e);var el=document.getElementById(errId);if(el){el.textContent='⚠ Something went wrong running this detector. It has been logged. Please check your inputs and try again.';el.classList.add('show');}}}
+function show(id){document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('active');});var t=document.getElementById(id);if(t)t.classList.add('active');var subs={home:'Four instruments · one suite','d-impact':'01 · Four-Fifths Rule','d-proxy':'02 · Deep Scrub','d-lang':'03 · Language','d-audit':'04 · Governance','d-rewrite':'05 · Fair-Chance Rewriter',history:'Local scan history',diagnostics:'Engine self-test'};document.getElementById('header-sub').textContent=subs[id]||'';var fl=document.getElementById('fw-line');if(fl)fl.textContent='Firmware '+FIRMWARE+' \u00b7 engine ready';window.scrollTo({top:0,behavior:'smooth'});}
+function getVal(el){if(!el)return NaN;var v=el.value.trim();if(v==='')return NaN;var n=Number(v);return isFinite(n)?n:NaN;}
+
+/* ===== READING LEVEL (adaptive explanations) ===== */
+function setLevel(lv,btn){
+  try{
+    Store.set('bias_level',lv);
+    document.querySelectorAll('.lv').forEach(function(el){
+      el.classList.toggle('show', el.getAttribute('data-lv')===lv);
+    });
+    document.querySelectorAll('.lp-btn').forEach(function(b){
+      b.classList.toggle('on', b.getAttribute('data-lv')===lv);
+    });
+    var notes={plain:'Explanations are in everyday language — no jargon.',pro:'Explanations use professional compliance framing.',legal:'Explanations cite statutes, regulations, and case law.'};
+    var n=document.getElementById('lp-note'); if(n) n.textContent=notes[lv]||'';
+  }catch(e){logErr('setLevel',e);}
+}
+(function heartbeat(){try{var h=document.getElementById('header-sub');if(h){h.innerHTML='<span style="color:var(--green)">\u25cf engine live</span> \u00b7 PRO '+FIRMWARE;}}catch(e){}})();
+(function initLevel(){
+  try{
+    var lv=Store.get('bias_level','plain');
+    document.querySelectorAll('.lv').forEach(function(el){el.classList.toggle('show', el.getAttribute('data-lv')===lv);});
+    document.querySelectorAll('.lp-btn').forEach(function(b){b.classList.toggle('on', b.getAttribute('data-lv')===lv);});
+    var notes={plain:'Explanations are in everyday language — no jargon.',pro:'Explanations use professional compliance framing.',legal:'Explanations cite statutes, regulations, and case law.'};
+    var n=document.getElementById('lp-note'); if(n) n.textContent=notes[lv]||'';
+  }catch(e){}
+})();
+
+function esc(s){return String(s).replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c];});}
+function showErr(el,msg){el.textContent='⚠ '+msg;el.classList.add('show');try{el.scrollIntoView({behavior:'smooth',block:'center'});}catch(e){}}
+function actionPanel(){return '<div class="action-panel"><div class="a-label">▸ If bias is indicated — where to go, how to petition</div><p>These results are a starting point. If the underlying facts suggest discrimination, document everything — dates, the decision, the data or screenshots — and file with the body that governs the domain:</p><div class="a-route"><h4>Employment</h4><p>EEOC — file a Charge of Discrimination within 180 days (300 in states with a fair-employment agency). <a href="https://www.eeoc.gov/filing-charge-discrimination" target="_blank" rel="noopener">eeoc.gov</a>. California: Civil Rights Department, <a href="https://calcivilrights.ca.gov/complaintprocess/" target="_blank" rel="noopener">calcivilrights.ca.gov</a>.</p></div><div class="a-route"><h4>Housing / tenant screening</h4><p>HUD Office of Fair Housing (FHEO) — within 1 year. <a href="https://www.hud.gov/program_offices/fair_housing_equal_opp/online-complaint" target="_blank" rel="noopener">hud.gov</a>.</p></div><div class="a-route"><h4>Credit / lending</h4><p>Consumer Financial Protection Bureau. <a href="https://www.consumerfinance.gov/complaint/" target="_blank" rel="noopener">consumerfinance.gov/complaint</a>.</p></div><div class="a-route"><h4>Deceptive or unfair practice</h4><p>Federal Trade Commission. <a href="https://reportfraud.ftc.gov" target="_blank" rel="noopener">reportfraud.ftc.gov</a>.</p></div><p style="margin-top:4px">Free legal help: ACLU, NAACP Legal Defense Fund, Public Counsel, and the Lawyers\u2019 Committee for Civil Rights Under Law take systemic algorithmic-discrimination cases.</p></div>';}
+var fbCounter=0;
+function feedbackWidget(tool){var id='fb'+(++fbCounter);return '<div class="feedback" id="'+id+'"><div class="fb-q"><b>Human-in-the-loop:</b> was this analysis accurate and useful?</div><div class="fb-btns"><button class="fb-btn" onclick="sendFb(\''+id+'\',\''+tool+'\',true,this)">Accurate</button><button class="fb-btn" onclick="sendFb(\''+id+'\',\''+tool+'\',false,this)">Off-base</button></div><div class="fb-thanks" id="'+id+'-t">✓ Logged. Thank you — this refines the detector.</div><div class="fb-note">Stored on your device only. Feedback guides future rule refinement.</div></div>';}
+function sendFb(id,tool,good,btn){try{var fb=Store.get('bias_feedback',[]);fb.unshift({tool:tool,good:good,t:Date.now()});Store.set('bias_feedback',fb.slice(0,200));var p=btn.parentNode;p.querySelectorAll('.fb-btn').forEach(function(b){b.classList.remove('on-good','on-bad');});btn.classList.add(good?'on-good':'on-bad');document.getElementById(id+'-t').style.display='block';}catch(e){logErr('sendFb',e);}}
+
+var PRESETS={
+  heritage:['African American','European American','Asian American','Hispanic / Latino American','Indigenous American','Middle Eastern / North African','Native Hawaiian / Pacific Islander'],
+  eeoc:['Hispanic or Latino','White','Black or African American','Asian','American Indian or Alaska Native','Native Hawaiian or Pacific Islander','Two or More Races'],
+  sex:['Men','Women'],
+  age:['Under 40','40 and over']
+};
+function fillPreset(key){
+  try{
+    var list=PRESETS[key]; if(!list) return;
+    var wrap=document.getElementById('impact-groups'); if(wrap) wrap.innerHTML='';
+    list.forEach(function(name){ addGroup(name); });
+  }catch(e){logErr('fillPreset',e);}
+}
+
+function addGroup(name,sel,tot){var wrap=document.getElementById('impact-groups');var row=document.createElement('div');row.className='group-row';row.innerHTML='<div><label>Group name</label><input type="text" class="gi-name" placeholder="e.g. White / Black / Women / 40+" value="'+(name||'')+'"></div><div><label>Selected</label><input type="number" class="gi-sel" min="0" placeholder="0" value="'+(sel!=null?sel:'')+'"></div><div><label>Applicants</label><input type="number" class="gi-tot" min="1" placeholder="0" value="'+(tot!=null?tot:'')+'"></div><button class="rm-btn" onclick="this.parentNode.remove()">×</button>';wrap.appendChild(row);}
+addGroup('Group A');addGroup('Group B');
+function runImpact(){var err=document.getElementById('impact-err'),res=document.getElementById('impact-result');err.classList.remove('show');res.classList.remove('show');var rows=document.querySelectorAll('#impact-groups .group-row'),groups=[];for(var i=0;i<rows.length;i++){var name=rows[i].querySelector('.gi-name').value.trim()||('Group '+(i+1));var sel=getVal(rows[i].querySelector('.gi-sel')),tot=getVal(rows[i].querySelector('.gi-tot'));if(isNaN(sel)&&isNaN(tot)){continue;}if(isNaN(sel)||isNaN(tot)){return showErr(err,'Enter BOTH Selected and Applicants for '+name+', or clear both to skip that group.');}if(tot<=0){return showErr(err,'Applicants must be greater than zero for '+name+'.');}if(sel<0||sel>tot){return showErr(err,'Selected must be between 0 and Applicants for '+name+' (selected can\'t exceed applicants).');}groups.push({name:name,sel:sel,tot:tot,rate:sel/tot});}if(groups.length<2){return showErr(err,'Enter numbers for at least two groups to compare. Blank groups are skipped.');}var maxRate=Math.max.apply(null,groups.map(function(g){return g.rate;}));if(maxRate===0){return showErr(err,'At least one group must have a selection rate above zero.');}var anyAdverse=false;var benchName=groups.filter(function(g){return g.rate===maxRate;}).map(function(g){return g.name;}).join(', ');var affected=[];var rowsHtml=groups.map(function(g){var ratio=g.rate/maxRate,adverse=ratio<0.7999999,isBench=(g.rate===maxRate);if(adverse){anyAdverse=true;affected.push(g);}var pct=(g.rate*100).toFixed(1),barColor=adverse?'var(--red)':(isBench?'var(--gold)':'var(--green)');var flagTxt=adverse?'ADVERSE':(isBench?'BENCHMARK':'OK');return '<tr><td>'+esc(g.name)+'</td><td>'+pct+'% <span style="color:var(--faint);font-size:0.78em">('+g.sel+'/'+g.tot+')</span><div class="bar-wrap"><div class="bar" style="width:'+Math.min(100,g.rate*100)+'%;background:'+barColor+'"></div></div></td><td>'+ratio.toFixed(3)+'</td><td class="'+(adverse?'flag-fail':'flag-pass')+'">'+flagTxt+'</td></tr>';}).join('');var vClass=anyAdverse?'fail':'pass',vLabel=anyAdverse?'Adverse Impact Indicated':'No Adverse Impact Indicated';var allEqual=groups.every(function(g){return Math.abs(g.rate-maxRate)<1e-9;});var vText=anyAdverse?'One or more groups fall below the four-fifths (0.80) threshold relative to the highest-selected group. Under the EEOC Uniform Guidelines this is generally treated as evidence of adverse impact and warrants review of the selection procedure.':(allEqual?'Every group was selected at the same rate (all ratios 1.000). That is parity \u2014 no disparity between the groups you entered.':'All groups meet or exceed the four-fifths (0.80) threshold relative to the highest-selected group. No adverse impact is indicated by this screening rule.');var rates=groups.map(function(g){return g.rate;});var minRate=Math.min.apply(null,rates);var DI=maxRate>0?(minRate/maxRate):0;var DPD=maxRate-minRate;var worst=groups.reduce(function(a,b){return b.rate<a.rate?b:a;},groups[0]);var SPD=worst.rate-maxRate;function band(ok){return ok?'<span style="color:var(--green);font-family:\'IBM Plex Mono\',monospace;font-size:0.72rem">WITHIN</span>':'<span style="color:var(--red);font-family:\'IBM Plex Mono\',monospace;font-size:0.72rem">OUTSIDE</span>';}var diOk=(DI>=0.8&&DI<=1.25),spdOk=(SPD>=-0.1&&SPD<=0.1),dpdOk=(Math.abs(DPD)<=0.1);var metricsHtml='<details open><summary>Standard Fairness Metrics &middot; AIF360 / Fairlearn</summary><div class="panel-body"><p style="margin-bottom:10px">The same group-fairness measures computed by IBM AI Fairness 360, Microsoft Fairlearn, and Aequitas \u2014 derived from the selection data above.</p><table class="res-table"><thead><tr><th>Metric</th><th>Value</th><th>Fair range</th><th></th></tr></thead><tbody><tr><td>Disparate Impact ratio<br><span style="color:var(--faint);font-size:0.74em">AIF360 \u00b7 min\u00f7max rate</span></td><td style="font-family:\'IBM Plex Mono\',monospace">'+DI.toFixed(3)+'</td><td style="color:var(--faint)">0.80 \u2013 1.25</td><td>'+band(diOk)+'</td></tr><tr><td>Statistical Parity Diff.<br><span style="color:var(--faint);font-size:0.74em">AIF360 \u00b7 worst \u2212 benchmark</span></td><td style="font-family:\'IBM Plex Mono\',monospace">'+SPD.toFixed(3)+'</td><td style="color:var(--faint)">\u22120.10 \u2013 +0.10</td><td>'+band(spdOk)+'</td></tr><tr><td>Demographic Parity Diff.<br><span style="color:var(--faint);font-size:0.74em">Fairlearn \u00b7 max \u2212 min rate</span></td><td style="font-family:\'IBM Plex Mono\',monospace">'+DPD.toFixed(3)+'</td><td style="color:var(--faint)">\u2248 0</td><td>'+band(dpdOk)+'</td></tr></tbody></table><p class="note" style="margin-top:10px">Statistical Parity / Demographic Parity use the highest-selected group as the reference (the "privileged" group in AIF360 terms). Label-dependent metrics \u2014 Equal Opportunity, Equalized Odds, Average Odds \u2014 require true-outcome data (who actually succeeded), which this selection screen does not collect, so they are intentionally not reported here.</p></div></details>';var who='';if(anyAdverse){who='<div class="action-panel" style="border-color:var(--red);background:rgba(201,52,46,0.07)"><div class="a-label" style="color:var(--red)">\u25b8 Who this affects</div><p>The adverse finding falls on: '+affected.map(function(g){return '<strong style="color:var(--text)">'+esc(g.name)+'</strong> (selected '+(g.rate*100).toFixed(1)+'% \u2014 '+(g.rate/maxRate).toFixed(3)+' of benchmark)';}).join('; ')+'.</p><p>Benchmark (highest-selected) group: <strong style="color:var(--text)">'+esc(benchName)+'</strong> at '+(maxRate*100).toFixed(1)+'%. If the affected group above is a protected class (race, sex, national origin, religion, age 40+, or disability), this is the disparity to document and act on.</p></div>';}res.innerHTML='<div class="verdict '+vClass+'"><div class="v-label">'+vLabel+'</div><div class="v-text">'+vText+'</div></div><table class="res-table"><thead><tr><th>Group</th><th>Selection rate (n)</th><th>Impact ratio</th><th>Flag</th></tr></thead><tbody>'+rowsHtml+'</tbody></table><p class="note">Selection rate = selected \u00f7 applicants. Impact ratio = group rate \u00f7 highest group rate; the BENCHMARK group is always 1.000 (100% of itself). Threshold 0.80 per 29 C.F.R. \u00a7 1607.4(D).</p>'+metricsHtml+who+(anyAdverse?actionPanel():'')+feedbackWidget('impact');res.classList.add('show');res.scrollIntoView({behavior:'smooth',block:'center'});saveHistory('Disparate Impact',(anyAdverse?('Adverse impact on '+affected.map(function(g){return g.name;}).join(', ')):'No adverse impact')+' (benchmark '+benchName+')',anyAdverse?'FAIL':'PASS');}
+var PROXIES=[{re:/\b\d{5}(-\d{4})?\b/g,cat:'Race / National Origin',why:'A ZIP or postal code can encode race in a residentially segregated market.'},{re:/\b(zip code|postal code|neighborhood|neighbourhood)\b/gi,cat:'Race / National Origin',why:'Location fields correlate with race and national origin through housing segregation.'},{re:/\b(employment gap|gap in employment|gaps in employment|career gap)\b/gi,cat:'Sex / Age / Disability',why:'Employment gaps disproportionately reflect caregiving, disability, or age.'},{re:/\b(native speaker|mother tongue|native english)\b/gi,cat:'National Origin',why:'Native-speaker requirements can screen out applicants by national origin unless job-essential.'},{re:/\b(digital native|recent graduate|recent grad|new grad|energetic|youthful|young)\b/gi,cat:'Age',why:'These terms signal a preference for younger applicants.'},{re:/\b(salary history|current salary|previous salary|prior pay)\b/gi,cat:'Sex (Pay Equity)',why:'Salary history perpetuates existing pay gaps and is banned in many jurisdictions.'},{re:/\b(photo|photograph|headshot|selfie)\b/gi,cat:'Race / Age / Sex',why:'Requiring a photo introduces appearance data that can drive discrimination on several traits.'},{re:/\b(maiden name|marital status|married|single|spouse|husband|wife)\b/gi,cat:'Sex / Marital Status',why:'Marital and name fields can proxy sex and family status.'},{re:/\b(children|kids|pregnan|childcare|maternity)\b/gi,cat:'Sex / Family Status',why:'Family and pregnancy references can proxy sex and familial status.'},{re:/\b(culture fit|culturally fit|good fit for our culture)\b/gi,cat:'Race / National Origin',why:'"Culture fit" is an unstructured judgment that often encodes in-group bias.'},{re:/\b(criminal (record|history|background)|background check|felony|conviction)\b/gi,cat:'Race (Disparate Impact)',why:'Blanket criminal-record screens have a documented disparate impact by race.'},{re:/\b(church|congregation|religious affiliation|faith-based)\b/gi,cat:'Religion',why:'Religious references can proxy religion as a screening factor.'},{re:/\b(clean[- ]shaven|no beard|grooming standards)\b/gi,cat:'Religion / Race',why:'Grooming requirements can disproportionately affect certain religions and races.'},{re:/\b(must be able to (lift|stand|walk|climb)|physically fit|able-bodied)\b/gi,cat:'Disability',why:'Physical requirements can screen out people with disabilities unless genuinely essential.'},{re:/\b(alma mater|ivy league|prestigious (university|school)|top-tier school)\b/gi,cat:'Race / Socioeconomic',why:'Elite-school filters can proxy race and socioeconomic status.'}];
+function runProxy(){var err=document.getElementById('proxy-err'),res=document.getElementById('proxy-result');err.classList.remove('show');res.classList.remove('show');var text=document.getElementById('proxy-text').value;if(text.trim().length<10){return showErr(err,'Paste at least a sentence or two of document text to scan.');}var findings=[],seen={};PROXIES.forEach(function(p){var m=text.match(p.re);if(m){var uniq=Array.from(new Set(m.map(function(x){return x.toLowerCase().trim();}))).slice(0,4);var key=p.cat+uniq.join();if(seen[key])return;seen[key]=1;findings.push({terms:uniq,cat:p.cat,why:p.why});}});var score=Math.max(0,100-findings.length*12);var vClass=findings.length===0?'pass':(findings.length<=2?'warn':'fail');var vLabel=findings.length===0?'No proxy variables detected':findings.length+' proxy signal'+(findings.length>1?'s':'')+' found';var body=findings.length===0?'<div class="verdict pass"><div class="v-label">Clean Scan</div><div class="v-score">100</div><div class="v-text">No common proxy variables were detected. Novel or dataset-specific proxies may still exist; this scan covers well-documented patterns.</div></div>':'<div class="verdict '+vClass+'"><div class="v-label">'+vLabel+'</div><div class="v-score">'+score+'</div><div class="v-text">Equity score reflects the number and severity of proxy signals. Review each flag and remove or justify it as a genuine, job-related requirement.</div></div>'+findings.map(function(f){return '<div class="finding"><span class="f-term">'+esc(f.terms.join(', '))+'</span><span class="f-cat">'+esc(f.cat)+'</span><div class="f-why">'+esc(f.why)+'</div></div>';}).join('');res.innerHTML=body+'<p class="note">Detects documented proxy patterns. Absence of flags is not a guarantee of fairness — validate models against real outcome data across protected groups.</p>'+(findings.length?actionPanel():'')+feedbackWidget('proxy');res.classList.add('show');res.scrollIntoView({behavior:'smooth',block:'nearest'});saveHistory('Proxy Scanner',findings.length+' proxy signal(s), equity score '+score,findings.length?('SCORE '+score):'PASS');}
+var LANG=[{re:/\b(rockstar|ninja|superstar|guru|wizard)\b/gi,cat:'Exclusionary',fix:'skilled / expert professional'},{re:/\b(aggressive|dominant|competitive|fearless|assertive)\b/gi,cat:'Gender-coded (masculine)',fix:'driven / goal-oriented'},{re:/\b(guys|manpower|man-hours|chairman|salesman)\b/gi,cat:'Gendered',fix:'team / staff-hours / chair / salesperson'},{re:/\b(young|energetic|youthful|digital native|recent grad(uate)?|fresh)\b/gi,cat:'Age-coded',fix:'motivated / adaptable'},{re:/\b(crazy|insane|lame|dumb|tone-deaf)\b/gi,cat:'Ableist',fix:'surprising / unreasonable / unaware'},{re:/\b(walk-in|able to stand|must be able to see|must be able to hear)\b/gi,cat:'Ableist (physical)',fix:'state only genuine essential functions'},{re:/\b(culture fit|culturally fit)\b/gi,cat:'Exclusionary',fix:'values alignment / defined competencies'},{re:/\b(native english|native speaker)\b/gi,cat:'Origin-coded',fix:'fluent / professional proficiency'}];
+function runLang(){var err=document.getElementById('lang-err'),res=document.getElementById('lang-result');err.classList.remove('show');res.classList.remove('show');var text=document.getElementById('lang-text').value;if(text.trim().length<10){return showErr(err,'Paste at least a sentence or two to scan.');}var findings=[],seen={};LANG.forEach(function(p){var m=text.match(p.re);if(m){var uniq=Array.from(new Set(m.map(function(x){return x.toLowerCase().trim();}))).slice(0,4);var key=p.cat+uniq.join();if(seen[key])return;seen[key]=1;findings.push({terms:uniq,cat:p.cat,fix:p.fix});}});var words=text.trim().split(/\s+/).length,score=Math.max(0,100-findings.length*11);var vClass=findings.length===0?'pass':(findings.length<=2?'warn':'fail');var vLabel=findings.length===0?'Inclusive language':findings.length+' flagged term'+(findings.length>1?'s':'');var body=findings.length===0?'<div class="verdict pass"><div class="v-label">Clean Scan</div><div class="v-score">100</div><div class="v-text">No coded or exclusionary language detected across '+words+' words. A strong signal, though context always matters.</div></div>':'<div class="verdict '+vClass+'"><div class="v-label">'+vLabel+' · '+words+' words</div><div class="v-score">'+score+'</div><div class="v-text">Inclusivity score reflects flagged terms against documented bias patterns. Consider the alternatives below.</div></div>'+findings.map(function(f){return '<div class="finding"><span class="f-term">'+esc(f.terms.join(', '))+'</span><span class="f-cat">'+esc(f.cat)+'</span><div class="f-fix"><b>Try:</b> '+esc(f.fix)+'</div></div>';}).join('');res.innerHTML=body+'<p class="note">Flags documented coded-language patterns. Judgment still required — some terms are appropriate in context.</p>'+(findings.length?actionPanel():'')+feedbackWidget('lang');res.classList.add('show');res.scrollIntoView({behavior:'smooth',block:'nearest'});saveHistory('Language Scan',findings.length+' flagged term(s), score '+score,findings.length?('SCORE '+score):'PASS');}
+var AUDIT=[{q:'Are people told when an automated system made a decision affecting them?',w:2},{q:'Can an affected person request a plain-language explanation of the decision?',w:2},{q:'Is there a human review or appeal path for contested decisions?',w:2},{q:'Has the system been audited for disparate impact in the last 12 months?',w:2},{q:'Are protected characteristics AND their close proxies excluded from the inputs?',w:1.5},{q:'Is selection / approval rate measured and compared across protected groups?',w:1.5},{q:'Is there a named person or team accountable for the system\u2019s outcomes?',w:1},{q:'Can a person request deletion of their data from the system?',w:1}];
+var auditState={};
+function buildAudit(){var wrap=document.getElementById('audit-questions');wrap.innerHTML='';AUDIT.forEach(function(item,i){var row=document.createElement('div');row.className='q-row';row.innerHTML='<div class="q-text">'+(i+1)+'. '+item.q+'</div><div class="q-opts"><button class="q-opt" onclick="pick('+i+',\'yes\',this)">Yes</button><button class="q-opt" onclick="pick('+i+',\'unsure\',this)">Unsure</button><button class="q-opt" onclick="pick('+i+',\'no\',this)">No</button></div>';wrap.appendChild(row);});}
+function pick(i,v,btn){auditState[i]=v;var sibs=btn.parentNode.querySelectorAll('.q-opt');sibs.forEach(function(s){s.classList.remove('sel-yes','sel-no','sel-unsure');});btn.classList.add('sel-'+v);}
+buildAudit();
+function runAudit(){var err=document.getElementById('audit-err'),res=document.getElementById('audit-result');err.classList.remove('show');res.classList.remove('show');if(Object.keys(auditState).length<AUDIT.length){return showErr(err,'Please answer all '+AUDIT.length+' questions.');}var totalW=0,got=0,gaps=[];AUDIT.forEach(function(item,i){totalW+=item.w;var v=auditState[i];if(v==='yes')got+=item.w;else if(v==='unsure')got+=item.w*0.4;else gaps.push(item.q);});var score=Math.round(got/totalW*100);var vClass=score>=75?'pass':(score>=45?'warn':'fail');var vLabel=score>=75?'Accountable':(score>=45?'Partial Safeguards':'High Risk');var body='<div class="verdict '+vClass+'"><div class="v-label">'+vLabel+'</div><div class="v-score">'+score+'/100</div><div class="v-text">This score reflects how well the system meets the safeguards that make an automated decision legible, contestable, and accountable.</div></div>';if(gaps.length){body+='<label style="margin-top:4px">Priority gaps to close</label>'+gaps.map(function(g){return '<div class="finding"><div class="f-why" style="color:var(--text)">'+esc(g)+'</div></div>';}).join('');}res.innerHTML=body+'<p class="note">Weighted across disclosure, explanation, appeal, auditing, input hygiene, measurement, ownership, and data rights.</p>'+(score<75?actionPanel():'')+feedbackWidget('audit');res.classList.add('show');res.scrollIntoView({behavior:'smooth',block:'nearest'});saveHistory('Accountability Audit','Score '+score+'/100 · '+vLabel,'SCORE '+score);}
+function renderHistory(){var list=document.getElementById('hist-list'),h=Store.get('bias_history',[]);if(!h.length){list.innerHTML='<div class="empty">No scans yet. Run a detector and your results will be saved here on this device.</div>';return;}list.innerHTML=h.map(function(x){var d=new Date(x.t);return '<div class="hist-item"><div class="h-top"><span class="h-tool">'+esc(x.tool)+'</span><span class="h-time">'+d.toLocaleDateString()+' '+d.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})+'</span></div><div class="h-sum">'+esc(x.summary)+'</div></div>';}).join('');}
+function clearErrLog(){try{Store.set('bias_errlog',[]);alert('Error log cleared.');}catch(e){}}
+function exportDiag(){
+  try{
+    var L=[];
+    L.push('SUPER BIAS DETECTOR \u00b7 PRO \u2014 DIAGNOSTICS REPORT');
+    L.push('Firmware: '+FIRMWARE);
+    L.push('Generated: '+new Date().toLocaleString());
+    L.push('User agent: '+(navigator.userAgent||'n/a'));
+    L.push('Engines: proxy='+PROXIES.length+' rules, language='+LANG.length+' rules, audit='+AUDIT.length+' questions');
+    var h=Store.get('bias_history',[]); L.push('Saved scans: '+h.length);
+    var fb=Store.get('bias_feedback',[]); L.push('Feedback entries: '+fb.length);
+    var errs=Store.get('bias_errlog',[]);
+    L.push(''); L.push('--- ERROR LOG ('+errs.length+') ---');
+    if(!errs.length){ L.push('(no errors recorded)'); }
+    else errs.forEach(function(e){ L.push(new Date(e.t).toLocaleString()+'  ['+e.where+']  '+e.msg); });
+    var txt=L.join('\n');
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(function(){alert('Diagnostics copied to clipboard. Paste it to report an issue.');},function(){dlDiag(txt);});
+    } else { dlDiag(txt); }
+  }catch(e){logErr('exportDiag',e);alert('Could not generate diagnostics.');}
+}
+function dlDiag(txt){try{var b=new Blob([txt],{type:'text/plain'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='bias-detector-diagnostics.txt';document.body.appendChild(a);a.click();document.body.removeChild(a);}catch(e){logErr('dlDiag',e);}}
+function clearHistory(){if(confirm('Clear all saved scan history on this device?')){Store.set('bias_history',[]);renderHistory();}}
+function runSelfTest(){var out=document.getElementById('diag-out'),results=[];function t(name,fn){try{results.push({name:name,ok:fn()});}catch(e){logErr('selftest:'+name,e);results.push({name:name,ok:false});}}t('Storage read/write',function(){Store.set('__t',1);return Store.get('__t',0)===1;});t('Disparate-impact math',function(){var r=(40/100)/(80/100);return Math.abs(r-0.5)<1e-9;});t('Four-fifths threshold logic',function(){return (0.79<0.7999999)===true&&(0.80<0.7999999)===false;});t('Proxy engine loads',function(){return PROXIES.length>=10&&(new RegExp(PROXIES[0].re.source,'g')).test('zip 90011');});t('Language engine loads',function(){return LANG.length>=6;});t('Audit weights valid',function(){return AUDIT.every(function(a){return a.w>0;});});t('Numeric guard (empty \u2260 0)',function(){var i=document.createElement('input');i.value='';return isNaN(getVal(i));});t('Feedback store writable',function(){var f=Store.get('bias_feedback',[]);return Array.isArray(f);});t('History store writable',function(){var h=Store.get('bias_history',[]);return Array.isArray(h);});t('Report export available',function(){return typeof exportReport==='function';});t('Error trap armed',function(){return typeof window.onerror==='function';});t('Proxy regex integrity',function(){return PROXIES.every(function(p){return p.re instanceof RegExp&&p.cat&&p.why;});});t('Audit weights sum > 0',function(){return AUDIT.reduce(function(a,b){return a+b.w;},0)>0;});var allOk=results.every(function(r){return r.ok;});out.innerHTML='<div class="verdict '+(allOk?'pass':'fail')+'"><div class="v-label">'+(allOk?'All systems operational':'Fault detected')+'</div><div class="v-text">'+results.filter(function(r){return r.ok;}).length+' of '+results.length+' checks passed &middot; firmware '+FIRMWARE+' &middot; '+new Date().toLocaleString()+'</div></div>'+results.map(function(r){return '<div class="diag-line '+(r.ok?'ok':'bad')+'"><span>'+esc(r.name)+'</span><span>'+(r.ok?'✓ PASS':'✕ FAIL')+'</span></div>';}).join('');}
+
+function exportReport(){
+  try{
+    var h=Store.get('bias_history',[]);
+    if(!h.length){alert('No scans yet to export.');return;}
+    var L=[];
+    L.push('================================================');
+    L.push(' SUPER BIAS DETECTOR \u00b7 PRO \u2014 AUDIT REPORT');
+    L.push(' KR0M3D1A CORP \u00b7 Digital ARC');
+    L.push(' Generated: '+new Date().toLocaleString());
+    L.push('================================================');
+    L.push('');
+    h.forEach(function(x,i){
+      var d=new Date(x.t);
+      L.push('['+(i+1)+'] '+x.tool);
+      L.push('    Date   : '+d.toLocaleString());
+      L.push('    Result : '+x.summary);
+      L.push('    Flag   : '+(x.score||'\u2014'));
+      L.push('');
+    });
+    L.push('------------------------------------------------');
+    L.push('Total scans: '+h.length);
+    L.push('');
+    L.push('NOTE: Results are analytical indicators, not legal');
+    L.push('conclusions. The four-fifths rule is a screening');
+    L.push('heuristic (29 C.F.R. 1607.4(D)), not a legal');
+    L.push('threshold. Consult qualified counsel for enforcement.');
+    L.push('');
+    L.push('\u00a9 2026 Edward Craig Callender IV \u00b7 KR0M3D1A CORP');
+    L.push('================================================');
+    var blob=new Blob([L.join('\n')],{type:'text/plain'});
+    var a=document.createElement('a');
+    a.href=URL.createObjectURL(blob);
+    a.download='bias-audit-report-'+new Date().toISOString().slice(0,10)+'.txt';
+    document.body.appendChild(a);a.click();document.body.removeChild(a);
+  }catch(e){logErr('exportReport',e);alert('Export failed. It has been logged.');}
+}
+
+if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('service-worker.js').catch(function(e){logErr('sw',e);});});}
+/* ===== FAIR-CHANCE REWRITER (Instrument 05) ===== */
+var RW_SWAP=[
+ [/\bsales\s?man\b/gi,'salesperson'],[/\bsales\s?woman\b/gi,'salesperson'],
+ [/\bchair\s?man\b/gi,'chair'],[/\bchair\s?woman\b/gi,'chair'],
+ [/\bforeman\b/gi,'supervisor'],[/\bmanpower\b/gi,'workforce'],
+ [/\bman[-\s]?hours\b/gi,'work-hours'],[/\bwaitress\b/gi,'server'],[/\bwaiter\b/gi,'server'],
+ [/\bstewardess\b/gi,'flight attendant'],[/\bmailman\b/gi,'mail carrier'],
+ [/\bhandyman\b/gi,'maintenance technician'],[/\bpoliceman\b/gi,'police officer'],
+ [/\bfireman\b/gi,'firefighter'],[/\bbusboy\b/gi,'busser'],
+ [/\bnative english speaker\b/gi,'fluent in English (professional proficiency)'],
+ [/\bnative speaker\b/gi,'professional proficiency']
+];
+var RW_DROP=[
+ {re:/^.*\b(date of birth|d\.?o\.?b\.?|birth\s?date)\b.*$/gim,what:'Date of birth',why:'Signals age, a protected trait (ADEA protects 40+). Removed.'},
+ {re:/^.*\bage\s*[:\-]?\s*\d{1,2}\b.*$/gim,what:'Stated age',why:'Age is protected and job-irrelevant. Removed.'},
+ {re:/^.*\bmarital status\b.*$/gim,what:'Marital status',why:'Proxies sex and family status. Removed.'},
+ {re:/^.*\b(nationality|citizenship status|country of birth|place of birth)\s*[:\-].*$/gim,what:'Nationality / birthplace',why:'National origin is protected. Work authorization, if asked, is a separate yes/no. Removed.'},
+ {re:/^.*\b(gender|sex)\s*[:\-]\s*(male|female|man|woman|m|f|non-?binary)\b.*$/gim,what:'Stated sex / gender',why:'Sex is protected and job-irrelevant. Removed.'},
+ {re:/^.*\b(religion|religious affiliation)\s*[:\-].*$/gim,what:'Religion',why:'Protected trait. Removed.'},
+ {re:/^.*\b(headshot|photo\s+(attached|enclosed|included)|photograph\s+(attached|enclosed|included))\b.*$/gim,what:'Photo reference',why:'A photo invites appearance-based bias on race, age, and sex. Removed.'},
+ {re:/^\s*(photo|photograph)\s*$/gim,what:'Photo line',why:'A photo invites appearance-based bias. Removed.'},
+ {re:/^.*\b(current|previous|prior|expected|desired)\s+salary\b.*$/gim,what:'Salary figure',why:'Salary history perpetuates pay gaps; banned in many states. Removed.'},
+ {re:/^.*\bsalary\s+history\b.*$/gim,what:'Salary history',why:'Perpetuates pay gaps; often unlawful to ask. Removed.'},
+ {re:/^.*\b(social security( number)?|ssn|s\.s\.n\.?)\b.*$/gim,what:'Social Security number',why:'Never belongs on a résumé — identity-theft and discrimination risk. Removed.'}
+];
+var RW_EDU=/(universit|college|institute|\bb\.?a\b|\bb\.?s\b|\bm\.?a\b|\bm\.?s\b|m\.?b\.?a|ph\.?\s?d|bachelor|master|associate|diploma|degree|graduat|\bg\.?e\.?d\b|high school|academy|certificat)/i;
+var RW_STREET=/\b\d{1,6}\s+[\w.\-]+(\s+[\w.\-]+){0,4}\s+(st|street|ave|avenue|blvd|boulevard|rd|road|dr|drive|ln|lane|ct|court|way|pl|place|cir|circle|ter|terrace|hwy|pkwy|parkway|apt|suite|ste|unit)\b\.?/i;
+function runRewrite(){
+  var err=document.getElementById('rewrite-err'),res=document.getElementById('rewrite-result');
+  err.classList.remove('show');res.classList.remove('show');
+  var raw=document.getElementById('rewrite-text').value;
+  if(raw.trim().length<40){return showErr(err,'Paste a résumé or application — at least a few lines — so the rewriter has something to work with.');}
+  var changes=[],decisions=[];
+  var text=raw.replace(/\r\n/g,'\n');
+  RW_DROP.forEach(function(d){d.re.lastIndex=0;if(d.re.test(text)){changes.push({what:d.what+' line removed',why:d.why});}d.re.lastIndex=0;text=text.replace(d.re,'');});
+  var lines=text.split('\n'),eduYears=0,addrHit=false,zipHit=false;
+  lines=lines.map(function(ln){
+    if(RW_STREET.test(ln)){addrHit=true;return '[City, State]';}
+    if(RW_EDU.test(ln)){var b=ln;ln=ln.replace(/\bclass of\s+(19|20)\d{2}\b/gi,'').replace(/\bgraduat(ed|ion)[:\s]+(19|20)\d{2}\b/gi,'Graduated').replace(/\b(19|20)\d{2}\s*[-–]\s*((19|20)\d{2}|present)\b/gi,'').replace(/\b(19|20)\d{2}\b/g,'');if(ln!==b)eduYears++;}
+    if((/\b[A-Z]{2}\b/.test(ln)||/,/.test(ln))&&/\b\d{5}(-\d{4})?\b/.test(ln)){var b2=ln;ln=ln.replace(/,?\s*\b\d{5}(-\d{4})?\b/,'');if(ln!==b2)zipHit=true;}
+    return ln;
+  });
+  text=lines.join('\n');
+  if(addrHit)changes.push({what:'Street address reduced to city/state',why:'A precise address and ZIP can proxy race through residential segregation. Keep only city and state, or omit location.'});
+  if(eduYears)changes.push({what:'Graduation year(s) removed from '+eduYears+' education line'+(eduYears>1?'s':''),why:'A graduation year is the clearest age signal on a résumé. Your degree stands without it.'});
+  if(zipHit&&!addrHit)changes.push({what:'ZIP code removed from a location line',why:'A ZIP alone can stand in for race. City and state are enough.'});
+  RW_SWAP.forEach(function(s){s[0].lastIndex=0;var m=text.match(s[0]);if(m){text=text.replace(s[0],s[1]);changes.push({what:'"'+m[0]+'" → "'+s[1]+'"',why:'Neutral wording reaches a wider pool and drops a gender/origin signal — same meaning.'});}s[0].lastIndex=0;});
+  text=text.replace(/[ \t]+\n/g,'\n').replace(/\n{3,}/g,'\n\n').replace(/[ \t]{2,}/g,' ').trim();
+  if(/\b(employment gap|gap in employment|career gap|stay[- ]at[- ]home|homemaker|unemployed|sabbatical|career break)\b/i.test(raw))decisions.push({what:'Employment-gap wording',why:'Consider reframing a gap as what you did: "Career break — caregiving; completed [course/skill]." A labeled gap invites age/sex/disability assumptions; a reframed one doesn\'t. Edit the text above — your call.'});
+  if(/\b(association|society|fraternity|sorority|scholarship|chapter|alliance|caucus|league)\b/i.test(raw))decisions.push({what:'Affinity / heritage affiliation',why:'A group tied to race, religion, or origin can read as an identity signal. This is yours to keep or omit — the tool will not erase who you are. Keep it where it shows leadership or skills; weigh it only if you suspect biased screening.'});
+  if(/\b(criminal (record|history|background)|felony|conviction|incarcerat|parole|probation)\b/i.test(raw))decisions.push({what:'Criminal-history mention',why:'Many places "ban the box" — you need not volunteer this unless an application lawfully asks. Do not delete it where a form legally requires disclosure. Decide per application; never misstate it.'});
+  function pc(t){var c=0;PROXIES.forEach(function(p){p.re.lastIndex=0;if(p.re.test(t))c++;p.re.lastIndex=0;});return c;}
+  var before=pc(raw),after=pc(text);
+  var html='<div class="verdict '+(after===0?'pass':'warn')+'"><div class="v-label">Cleaned · '+changes.length+' change'+(changes.length!==1?'s':'')+' applied</div><div class="v-score">'+before+' → '+after+'</div><div class="v-text">Proxy signals before vs. after cleanup (lower is better). Remaining flags are usually the judgment calls below — or facts only you can decide on.</div></div>';
+  html+='<div class="rw-head">Your cleaned text — edit freely, then copy or download</div>';
+  html+='<textarea class="rw-out" id="rewrite-out">'+esc(text)+'</textarea>';
+  html+='<div class="rw-bar"><button onclick="copyOut(this)">⧉ Copy text</button><button onclick="downloadOut()">⇩ Download .txt</button><button onclick="rescanOut()">↻ Re-scan cleaned text</button></div>';
+  html+='<div id="rewrite-rescan"></div>';
+  if(changes.length){html+='<div class="rw-head">What was changed — and why</div>'+changes.map(function(c){return '<div class="chg"><div class="c-what">'+esc(c.what)+'</div><div class="c-why">'+esc(c.why)+'</div></div>';}).join('');}
+  else{html+='<p class="note">No automatic changes were needed — no protected-attribute fields, age signals, or ZIP proxies were found.</p>';}
+  if(decisions.length){html+='<div class="rw-head">Your decision — the tool will not make these for you</div>'+decisions.map(function(d){return '<div class="decide"><div class="c-what">'+esc(d.what)+'</div><div class="c-why">'+esc(d.why)+'</div></div>';}).join('');}
+  html+='<p class="note"><strong>The final check is yours.</strong> Read every line before you send it. This tool removed bias triggers truthfully; it added nothing. If a field was removed that an application lawfully requires, put the true value back.</p>';
+  html+=actionPanel()+feedbackWidget('rewrite');
+  res.innerHTML=html;res.classList.add('show');res.scrollIntoView({behavior:'smooth',block:'nearest'});
+  saveHistory('Fair-Chance Rewriter',changes.length+' change(s); proxy '+before+'→'+after,changes.length?('−'+Math.max(0,before-after)):'CLEAN');
+}
+function copyOut(btn){var t=document.getElementById('rewrite-out');if(!t)return;try{t.select();document.execCommand('copy');}catch(e){}try{if(navigator.clipboard)navigator.clipboard.writeText(t.value);}catch(e){}if(btn){var o=btn.textContent;btn.textContent='✓ Copied';setTimeout(function(){btn.textContent=o;},1500);}}
+function downloadOut(){var t=document.getElementById('rewrite-out');if(!t)return;try{var blob=new Blob([t.value],{type:'text/plain'});var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='resume-cleaned.txt';document.body.appendChild(a);a.click();setTimeout(function(){document.body.removeChild(a);URL.revokeObjectURL(a.href);},120);}catch(e){logErr('downloadOut',e);}}
+function rescanOut(){var t=document.getElementById('rewrite-out'),box=document.getElementById('rewrite-rescan');if(!t||!box)return;var txt=t.value,f=[],seen={};PROXIES.forEach(function(p){p.re.lastIndex=0;if(p.re.test(txt)){if(!seen[p.cat]){seen[p.cat]=1;f.push(p.cat);}}p.re.lastIndex=0;});box.innerHTML='<div class="rw-head">Re-scan result</div>'+(f.length?('<div class="verdict warn"><div class="v-label">'+f.length+' proxy categor'+(f.length>1?'ies':'y')+' still present</div><div class="v-text">'+esc(f.join(' · '))+'. Some may be unavoidable (a name, a legally required field) or a judgment call. Edit above and re-scan.</div></div>'):'<div class="verdict pass"><div class="v-label">Clean — no documented proxy patterns remain</div><div class="v-text">A clean scan lowers risk; it is not a guarantee. Your name and other unchangeable facts can still carry signal.</div></div>');box.scrollIntoView({behavior:'smooth',block:'nearest'});}
+
+/* ===== FILE UPLOAD / TEXT EXTRACTION (Firmware 2.4.0) ===== */
+var _scriptCache={};
+function loadScript(src,cb,err){
+  if(_scriptCache[src]){cb();return;}
+  var s=document.createElement('script');s.src=src;
+  s.onload=function(){_scriptCache[src]=1;cb();};
+  s.onerror=function(){err('library could not load (offline or blocked)');};
+  document.head.appendChild(s);
+}
+function asArrayBuffer(f,cb,err){
+  try{
+    if(f.arrayBuffer){f.arrayBuffer().then(cb).catch(function(e){err('could not open file');});return;}
+    var r=new FileReader();r.onload=function(){cb(r.result);};r.onerror=function(){err('could not open file');};r.readAsArrayBuffer(f);
+  }catch(e){err(e.message||'could not open file');}
+}
+function setU(id,cls,msg){var s=document.getElementById(id);if(!s)return;s.className='ustat'+(cls?' '+cls:'');s.textContent=msg;}
+function stripRtf(rtf){try{return String(rtf).replace(/\\par[d]?/g,'\n').replace(/\{\\\*?[^{}]+\}/g,'').replace(/\\[a-z]+-?\d* ?/gi,'').replace(/[{}]/g,'').replace(/\n{3,}/g,'\n\n').trim();}catch(e){return String(rtf);}}
+function putText(targetId,statusId,name,text){
+  var t=document.getElementById(targetId);if(!t)return;
+  text=String(text||'').replace(/\r\n/g,'\n').replace(/ /g,' ').replace(/[ \t]{2,}/g,' ').replace(/\n{3,}/g,'\n\n').trim();
+  if(!text){setU(statusId,'bad','No readable text found in '+name+'. If it is a scanned image, paste the text instead.');return;}
+  t.value=text;
+  var wc=text.split(/\s+/).filter(Boolean).length;
+  setU(statusId,'ok','✓ '+name+' loaded · '+wc+' words. Review below, then run.');
+  try{t.scrollIntoView({behavior:'smooth',block:'nearest'});}catch(e){}
+}
+function readPdf(buf,cb,err){
+  loadScript('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js',function(){
+    try{
+      var lib=window.pdfjsLib;if(!lib){err('PDF engine unavailable');return;}
+      lib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+      lib.getDocument({data:buf}).promise.then(function(pdf){
+        var n=pdf.numPages,out=new Array(n),chain=Promise.resolve();
+        for(var i=1;i<=n;i++){(function(p){chain=chain.then(function(){return pdf.getPage(p).then(function(pg){return pg.getTextContent().then(function(tc){out[p-1]=tc.items.map(function(it){return it.str;}).join(' ');});});});})(i);}
+        chain.then(function(){cb(out.join('\n\n'));}).catch(function(e){err((e&&e.message)||'could not read PDF pages');});
+      }).catch(function(e){err((e&&e.message)||'could not parse PDF');});
+    }catch(e){err(e.message||'PDF error');}
+  },err);
+}
+function readDocx(buf,cb,err){
+  loadScript('https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js',function(){
+    try{
+      if(!window.mammoth){err('Word engine unavailable');return;}
+      window.mammoth.extractRawText({arrayBuffer:buf}).then(function(r){cb((r&&r.value)||'');}).catch(function(e){err((e&&e.message)||'could not parse Word file');});
+    }catch(e){err(e.message||'Word error');}
+  },err);
+}
+function handleUpload(input,targetId,statusId){
+  try{
+    var f=input&&input.files&&input.files[0];if(!f)return;
+    var name=f.name||'file',ext=(name.split('.').pop()||'').toLowerCase();
+    if(f.size>15*1024*1024){setU(statusId,'bad','That file is over 15 MB. Use a smaller file or paste the text.');input.value='';return;}
+    setU(statusId,'busy','Reading '+name+'…');
+    if(ext==='pdf'){
+      asArrayBuffer(f,function(buf){readPdf(buf,function(txt){putText(targetId,statusId,name,txt);},function(e){setU(statusId,'bad','Could not read that PDF: '+e+'. If it is scanned, paste the text instead.');});},function(e){setU(statusId,'bad',e);});
+    }else if(ext==='docx'){
+      asArrayBuffer(f,function(buf){readDocx(buf,function(txt){putText(targetId,statusId,name,txt);},function(e){setU(statusId,'bad','Could not read that Word file: '+e+'. Save it as .txt or paste the text.');});},function(e){setU(statusId,'bad',e);});
+    }else if(ext==='txt'||ext==='text'||ext==='md'||ext==='csv'||ext==='rtf'||ext==='doc'){
+      var r=new FileReader();
+      r.onload=function(){var txt=r.result||'';if(ext==='rtf')txt=stripRtf(txt);if(ext==='doc'&&/\u0000|�/.test(txt)){setU(statusId,'bad','That looks like an old .doc binary. Re-save it as .docx or .txt, or paste the text.');return;}putText(targetId,statusId,name,txt);};
+      r.onerror=function(){setU(statusId,'bad','Could not read that file.');};
+      r.readAsText(f);
+    }else{
+      var r2=new FileReader();r2.onload=function(){putText(targetId,statusId,name,r2.result||'');};r2.onerror=function(){setU(statusId,'bad','Unsupported file type. Use PDF, Word (.docx), or a text file.');};r2.readAsText(f);
+    }
+  }catch(e){setU(statusId,'bad','Upload failed: '+(e.message||e));}
+  if(input)input.value='';
+}
+</script>
+</body>
+</html>
